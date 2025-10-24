@@ -123,14 +123,14 @@ No | Test Case | MeTTa | PeTTa | Observations
 71 | `!(new-space)` | ✅ | ❌ | Returns new space ref in MeTTa; PeTTa unevaluated
 72 | `!(bind! state (new-state rest))` | ✅ | ❌ | MeTTa state works; PeTTa unevaluated
 73 | `!(change-state! state active)` then `!(get-state state)` | ✅ | ❌ | MeTTa returns (State active) and active; PeTTa unevaluated
-74 | `!(get-atoms &self)` | ✅ | ❌ | MeTTa lists atoms; PeTTa unsupported
+74 | `!(get-atoms &self)` | ✅ | ✅ | MeTTa lists atoms; PeTTa too
 75 | `!(match &self (= (add) (+ $x $y)) $x)` | ✅ | ✅ | MeTTa returns `1, 4`; PeTTa prints `1 1 4`
 
 ### Quoting
 
 No | Test Case | MeTTa | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-76 | `!(quote (+ 1 2))` | ✅ | ❌ | MeTTa returns quoted form; PeTTa unevaluated/incorrect
+76 | `!(quote (+ 1 2))` | ✅ | ✅ | MeTTa returns quoted form; PeTTa also
 77 | `!(unquote (quote (+ 1 2)))` | ✅ | ❌ | MeTTa 3; PeTTa unevaluated
 78 | `!(noreduce-eq (+ 1 2) (+ 1 2))` | ✅ | ❌ | MeTTa True; PeTTa unevaluated
 79 | `!(noreduce-eq (+ 1 2) 3)` | ✅ | ❌ | MeTTa False; PeTTa duplicates True
