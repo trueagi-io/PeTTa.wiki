@@ -3,7 +3,7 @@ Welcome to the PeTTa wiki!
 This is the place to learn about using PeTTa and about its internal mechanics.
 
 **PeTTa:**
-<img width="1139" height="710" alt="image" src="https://github.com/user-attachments/assets/65802f34-f842-4989-92ba-6dc1449a9ea6" />
+<img width="600" alt="PeTTa, MeTTa to Prolog compiler featuring Prolog-comparable execution speed for MeTTa code" src="https://github.com/user-attachments/assets/65802f34-f842-4989-92ba-6dc1449a9ea6" />
 
 
 **Installation:**
