@@ -92,6 +92,6 @@ fib(N, Out) :-
     ).
 ```
 
-In addition to performing syntactic mappings from the MeTTa constructs to Prolog (e.g. if to ->, superpose to ;) and mapping to standard library functions where necessary, the translator also has to make a decision of when to create predicate invocations versus construction of lists. Please see https://github.com/patham9/PeTTa/wiki/Smart-dispatch to understand that part.
+In addition to performing syntactic mappings from the MeTTa constructs to Prolog (e.g. if to ->, superpose to ;) and mapping to standard library functions where necessary, the translator also has to make a decision of when to create predicate invocations versus construction of lists. Please see https://github.com/patham9/PeTTa/wiki/Smart-dispatch to understand this crucial component.
 
 
