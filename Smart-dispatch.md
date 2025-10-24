@@ -46,6 +46,8 @@ Future iterations of Smart Dispatch could automate `retranslate!` by tracking wh
 
 ## Case study with timings
 
+Now we will investigate timing characteristics by forcing the compiler to generate Call/Reduce/Eval respectively:
+
 ### Call / Smart dispatch
 
 ```
