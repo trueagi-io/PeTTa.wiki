@@ -85,7 +85,7 @@ takes 2.9s due to enforcing dynamic dispatch on each call.
        (eval (fib (- $n 1) $b (+ $a $b)))))
 ```
 
-takes 3.8s, still not bad considering in each recursive call we translate the MeTTa expression `(fib (- $n 1) $b (+ $a $b))))` (with the variables instantiated) to Prolog goals (essentially 100K translator invocations on that expression), and directly call the Prolog goals without compilation to bytecode.
+takes 3.8s, still not bad considering in each recursive call we translate the MeTTa expression `(fib (- $n 1) $b (+ $a $b))))` (with the variables instantiated) to Prolog goals (essentially 500K translator invocations on that expression), and directly call the Prolog goals without compilation to bytecode.
 
 --------------------------------------
 
