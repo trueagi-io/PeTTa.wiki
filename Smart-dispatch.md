@@ -74,7 +74,7 @@ and executes `(fib 500000)` in 1.5s.
 
 takes 2.9s due to enforcing dynamic dispatch on each call.
 
-### Eval / Translator as code interpreter
+### Eval / Interpretation after translation
 
 ```
 (= (fib $n $a $b)
@@ -85,7 +85,15 @@ takes 2.9s due to enforcing dynamic dispatch on each call.
 
 takes 3.8s, still not bad considering in each recursive call we translate the MeTTa expression `(fib (- $n 1) $b (+ $a $b))))` (with the variables instantiated) to Prolog goals, and directly call the Prolog goals.
 
-However, the benefit of Smart Dispatch is clear even in linear recursions / iterative code like that.
+--------------------------------------
 
+However, the benefit of Smart Dispatch is clear even in linear recursions / iterative code like that.
+In other examples the difference can be even more pronounced, e.g. naive fibonacci `!(fib 33)`:
+
+**Call/Smart Dispatch: 1.8s**
+
+**Reduce/Dynamic Dispatch: 4.0s**
+
+**Eval/Interpretation after translation: 18s**
 
 
