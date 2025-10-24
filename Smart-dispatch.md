@@ -1,3 +1,5 @@
+## Introduction
+
 At the heart of performant code execution lies the ability to map efficiently written MeTTa code to efficient Prolog code.
 
 Let's consider the following tail-recursive fibonacci:
@@ -41,6 +43,49 @@ Three options arise from this:
 2. **Smart dispatch**: When an expression is already known to denote a function, generate a direct predicate invocation; otherwise, treat it as data. A `retranslate!(name)` facility allows explicit retranslations if adding functions in dependency order or using forward declarations such as `(= (myfunc) (empty))` is not feasible. Mechanisms also exist to manually enforce call, eval, quote, or reduce—though this is rarely required and unused even in advanced projects such as NARS, PLN, or Nil’s backward chainer.
 PeTTa adopts this approach, achieving MeTTa execution speeds comparable to idiomatic Prolog. One residual case of dynamic dispatch remains: when a caller itself evaluates to a function as in `((f) 42)`, since `f` may return a function that must then receive the argument 42. This last instance could be further reduced by inspecting type declarations to verify whether a function’s output is guaranteed to be a function.
 Future iterations of Smart Dispatch could automate `retranslate!` by tracking which atoms appear in caller position and triggering retranslations when corresponding function definitions are added. **Overall, smart dispatch is more complex but serves as the key mechanism that eliminates dynamic dispatch in nearly all cases, providing substantial speedups without requiring user awareness. In addition to the direct translations to Prolog clauses Translator offers, Smart Dispatch is the secret sauce that allows PeTTa to execute MeTTa code as fast as if it had been written in Prolog, thereby combining the best of both worlds: the speed of modern Prolog engines with the elegancy of MeTTa.**
+
+## Case study with timings
+
+### Call / Smart dispatch
+
+```
+(= (fib $n $a $b)
+   (if (== $n 0)
+       $a
+       (fib (- $n 1) $b (+ $a $b))))
+```
+translates to the same code as enforcing call:
+```
+(= (fib $n $a $b)
+   (if (== $n 0)
+       $a
+       (call (fib (- $n 1) $b (+ $a $b)))))
+```
+and executes `(fib 500000)` in 1.5s.
+
+### Reduce / Dynamic Dispatch
+
+```
+(= (fib $n $a $b)
+   (if (== $n 0)
+       $a
+       (reduce (fib (- $n 1) $b (+ $a $b)))))
+```
+
+takes 2.9s due to enforcing dynamic dispatch on each call.
+
+### Eval / Translator as code interpreter
+
+```
+(= (fib $n $a $b)
+   (if (== $n 0)
+       $a
+       (eval (fib (- $n 1) $b (+ $a $b)))))
+```
+
+takes 3.8s, still not bad considering in each recursive call we translate the MeTTa expression `(fib (- $n 1) $b (+ $a $b))))` (with the variables instantiated) to Prolog goals, and directly call the Prolog goals.
+
+However, the benefit of Smart Dispatch is clear even in linear recursions / iterative code like that.
 
 
 
