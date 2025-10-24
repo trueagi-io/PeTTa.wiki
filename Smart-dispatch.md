@@ -1,6 +1,6 @@
 ## Introduction
 
-At the heart of performant code execution lies the ability to map efficiently written MeTTa code to efficient Prolog code.
+At the heart of performant code execution in PeTTa lies the ability to map efficiently written MeTTa code to efficient Prolog code.
 
 Let's consider the following tail-recursive fibonacci:
 
