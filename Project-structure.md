@@ -4,7 +4,7 @@ The project is organized as follows:
 
 In the heart of PeTTa are the Parser and Translator.
 
-## Parser:
+## Parser
 
 Turns S-expression strings into nested Prolog lists (AST) by using S-expression grammar definition.
 
@@ -35,7 +35,7 @@ translated to:
 ]
 ```
 
-## Translator:
+## Translator
 
 Takes the AST nested list, and recursively unrolls it into a list of Prolog goals which then become a Prolog clause.
 
