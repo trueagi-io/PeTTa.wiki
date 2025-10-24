@@ -1,4 +1,5 @@
-Copied from https://github.com/tezena/PeTTa-and-MeTTa-comparisons/blob/main/README.md
+Copied from https://github.com/tezena/PeTTa-and-MeTTa-comparisons/blob/main/README.md, thank you [@tezena](https://github.com/tezena) and [@hal-29](https://github.com/hal-29)
+
 There will be fast iteration in the coming days to complete and correct Stdlib.
 
 ## MeTTa vs PeTTa interpreter comparison and observations
