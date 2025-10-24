@@ -2,6 +2,10 @@ Welcome to the PeTTa wiki!
 
 This is the place to learn about using PeTTa and about its internal mechanics.
 
+**PeTTa:**
+<img width="1139" height="710" alt="image" src="https://github.com/user-attachments/assets/65802f34-f842-4989-92ba-6dc1449a9ea6" />
+
+
 **Installation:**
 
 1. Obtain Swi-Prolog v9.3.x from https://www.swi-prolog.org/ or from your favorite package manager.
