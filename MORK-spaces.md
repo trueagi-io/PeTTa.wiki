@@ -1,4 +1,4 @@
-MORK spaces can be manipulated the same way as other atom spaces, however are more scalable and provide additional machinery for efficient space-wide operations invoked via MM2 expressions.
+MORK spaces can be manipulated the same way as other atom spaces in MeTTa code, however are more scalable and provide additional machinery for efficient space-wide operations invoked via MM2 expressions.
 
 **Installation**
 
