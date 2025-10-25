@@ -7,14 +7,14 @@ There will be fast iteration in the coming days to complete and correct Stdlib.
 No |              Test Case               |  MeTTa  | PeTTa |  Observations   
 ---|--------------------------------------|---------|-------|----
 1  | `!(bind! A B)`                       | ✅      | ❌    | Doesn't work on PeTTa
-2  | `!(union-atom (1 2) (3 4))`          | ✅      | ❌    | Doesn't work on PeTTa
-3  | `!(cons-atom 0 (1 2 3))`             | ✅      | ❌    | Doesn't work on PeTTa
-4  | `!(intersection-atom (1 2) (3 4))`   | ✅      | ❌    | Doesn't work on PeTTa
+2  | `!(union-atom (1 2) (3 4))`          | ✅      | ✅    | Works on both
+3  | `!(cons-atom 0 (1 2 3))`             | ✅      | ✅    | Works on both
+4  | `!(intersection-atom (1 2) (3 4))`   | ✅      | ✅    | Works on both
 5  | `!(car-atom (1 2 3))`                | ✅      | ✅    | Works on both
 6  | `!(cdr-atom (1 2 3))`                | ✅      | ✅    | Works on both
 7  | `!(superpose (1 2 3))`               | ✅      | ✅    | Works on both
 8  | `!(collapse (superpose(1 2 3)))`     | ✅      | ✅    | Works on both
-9  | `!(index-atom (1 2 3) 1)`            | ✅      | ❌    | Doesn't work on PeTTa
+9  | `!(index-atom (1 2 3) 1)`            | ✅      | ✅    | Works on both
 
 ## Extended built-ins coverage
 
@@ -25,7 +25,7 @@ Below are additional built-ins tested from the MeTTa stdlib pages. Each row show
 No | Test Case | MeTTa | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 11 | `(= (add 1 2) 3)` | ✅ | ✅ | Rule definition accepted; PeTTa shows Prolog clause translation
-12 | `!(id 5)` | ✅ | ❌ | PeTTa prints unevaluated form `((id 5))`
+12 | `!(id 5)` | ✅ | ✅ | Works on both
 13 | `!(=alpha (Father $X) (Father $Y))` | ✅ | ✅ | Both return True; different variable names considered alpha-equal
 14 | `!(=alpha (Father $X) (Son $X))` | ✅ | ✅ | Both return False
 15 | `!(assertEqual (+ 1 2) (- 6 3))` | ✅ | ❌ | PeTTa aborts; in MeTTa returns ()
@@ -57,25 +57,25 @@ No | Test Case | MeTTa | PeTTa | Observations
 
 No | Test Case | MeTTa | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-27 | `!(pow-math 2 3)` | ✅ | ❌ | MeTTa 8.0; PeTTa unevaluated
-28 | `!(sqrt-math 9)` | ✅ | ❌ | MeTTa 3.0
-29 | `!(abs-math -5)` | ✅ | ❌ | MeTTa 5
-30 | `!(log-math 10 100)` | ✅ | ❌ | MeTTa 2.0
-31 | `!(trunc-math 5.6)` | ✅ | ❌ | MeTTa 5.0
-32 | `!(ceil-math 5.2)` | ✅ | ❌ | MeTTa 6.0
-33 | `!(floor-math 5.8)` | ✅ | ❌ | MeTTa 5.0
-34 | `!(round-math 5.4)` | ✅ | ❌ | MeTTa 5.0
-35 | `!(round-math 5.6)` | ✅ | ❌ | MeTTa 6.0
-36 | `!(sin-math 0)` | ✅ | ❌ | MeTTa 0.0
-37 | `!(asin-math 0)` | ✅ | ❌ | MeTTa 0.0
-38 | `!(cos-math 0)` | ✅ | ❌ | MeTTa 1.0
-39 | `!(acos-math 1)` | ✅ | ❌ | MeTTa 0.0
-40 | `!(tan-math 0)` | ✅ | ❌ | MeTTa 0.0
-41 | `!(atan-math 0)` | ✅ | ❌ | MeTTa 0.0
-42 | `!(isnan-math 0.0)` | ✅ | ❌ | MeTTa False
-43 | `!(isinf-math 0.0)` | ✅ | ❌ | MeTTa False
-44 | `!(min-atom (2 6 7 4 9 3))` | ✅ | ❌ | MeTTa 2.0
-45 | `!(max-atom (2 6 7 4 9 3))` | ✅ | ❌ | MeTTa 9.0
+27 | `!(pow-math 2 3)` | ✅ | ✅ | MeTTa 8.0; PeTTa unevaluated
+28 | `!(sqrt-math 9)` | ✅ | ✅ | MeTTa 3.0
+29 | `!(abs-math -5)` | ✅ | ✅ | MeTTa 5
+30 | `!(log-math 10 100)` | ✅ | ✅ | MeTTa 2.0
+31 | `!(trunc-math 5.6)` | ✅ | ✅ | MeTTa 5.0
+32 | `!(ceil-math 5.2)` | ✅ | ✅ | MeTTa 6.0
+33 | `!(floor-math 5.8)` | ✅ | ✅ | MeTTa 5.0
+34 | `!(round-math 5.4)` | ✅ | ✅ | MeTTa 5.0
+35 | `!(round-math 5.6)` | ✅ | ✅ | MeTTa 6.0
+36 | `!(sin-math 0)` | ✅ | ✅ | MeTTa 0.0
+37 | `!(asin-math 0)` | ✅ | ✅ | MeTTa 0.0
+38 | `!(cos-math 0)` | ✅ | ✅ | MeTTa 1.0
+39 | `!(acos-math 1)` | ✅ | ✅ | MeTTa 0.0
+40 | `!(tan-math 0)` | ✅ | ✅ | MeTTa 0.0
+41 | `!(atan-math 0)` | ✅ | ✅ | MeTTa 0.0
+42 | `!(isnan-math 0.0)` | ✅ | ✅ | MeTTa False
+43 | `!(isinf-math 0.0)` | ✅ | ✅ | MeTTa False
+44 | `!(min-atom (2 6 7 4 9 3))` | ✅ | ✅ | MeTTa 2.0
+45 | `!(max-atom (2 6 7 4 9 3))` | ✅ | ✅ | MeTTa 9.0
 
 ### Non-deterministic Computation
 
@@ -89,8 +89,8 @@ No | Test Case | MeTTa | PeTTa | Observations
 
 No | Test Case | MeTTa | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-52 | `!(is-function (-> Atom Atom))` | ✅ | ❌ | PeTTa unevaluated
-53 | `!(is-function Atom)` | ✅ | ❌ | MeTTa False; PeTTa unevaluated
+52 | `!(is-function (-> Atom Atom))` | ✅ | ✅ | PeTTa unevaluated
+53 | `!(is-function Atom)` | ✅ | ✅ | MeTTa False; PeTTa unevaluated
 54 | `!(type-cast A type1 &self)` with `(: type1 Type)` | ✅ | ❌ | PeTTa unevaluated
 55 | `!(type-cast 1 type1 &self)` | ✅ | ❌ | MeTTa returns Error (BadType); PeTTa unevaluated
 56 | `!(match-types Atom Atom "Matched!" "Didn't match")` | ✅ | ❌ | MeTTa "Matched!"
@@ -112,15 +112,15 @@ No | Test Case | MeTTa | PeTTa | Observations
 No | Test Case | MeTTa | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 64 | `!(add-reduct &self (= (add) (+ 1 3)))` | ✅ | ❌ | MeTTa adds reduced rule; PeTTa unevaluated
-65 | `!(add-atom &self (= (add) (+ 1 3)))` | ✅ | ❌ | Adds unreduced atom; PeTTa prints true/unevaluated mix
+65 | `!(add-atom &self (= (add) (+ 1 3)))` | ✅ | ✅ | Adds unreduced atom; PeTTa prints true/unevaluated mix
 66 | `!(get-type 1)` | ✅ | ✅ | Number in MeTTa; `(Number)` in PeTTa
 67 | `(: a A)` then `!(get-type-space &self a)` | ✅ | ❌ | MeTTa A; PeTTa unevaluated
 68 | `!(get-metatype True)` | ✅ | ✅ | Grounded in MeTTa; `(Grounded)` in PeTTa
 69 | `!(get-metatype (a b))` | ✅ | ✅ | Expression
 70 | `!(if-equal 1 1 "Equal" "Not Equal")` | ✅ | ❌ | MeTTa "Equal"; PeTTa unevaluated
-71 | `!(new-space)` | ✅ | ❌ | Returns new space ref in MeTTa; PeTTa unevaluated
-72 | `!(bind! state (new-state rest))` | ✅ | ❌ | MeTTa state works; PeTTa unevaluated
-73 | `!(change-state! state active)` then `!(get-state state)` | ✅ | ❌ | MeTTa returns (State active) and active; PeTTa unevaluated
+71 | `!(new-space)` | ✅ | ✅ | Returns new space ref in MeTTa; PeTTa unevaluated yet new spaces can be manipulated nevertheless
+72 | `!(bind! state (new-state rest))` | ✅ | ✅ | so far implemented in MeTTa in ./examples/states.metta
+73 | `!(change-state! state active)` then `!(get-state state)` | ✅ | ✅ | so far implemented in MeTTa in ./examples/states.metta
 74 | `!(get-atoms &self)` | ✅ | ✅ | MeTTa lists atoms; PeTTa too
 75 | `!(match &self (= (add) (+ $x $y)) $x)` | ✅ | ✅ | MeTTa returns `1, 4`; PeTTa prints `1 1 4`
 
@@ -129,7 +129,8 @@ No | Test Case | MeTTa | PeTTa | Observations
 No | Test Case | MeTTa | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 76 | `!(quote (+ 1 2))` | ✅ | ✅ | MeTTa returns quoted form; PeTTa also
-77 | `!(unquote (quote (+ 1 2)))` | ✅ | ❌ | MeTTa 3; PeTTa unevaluated
+77 | `!(unquote (quote (+ 1 2)))` | ✅ | ❌ | MeTTa 3; PeTTa unevaluated why not use eval what does unquote different?
+77 | `!(eval (quote (+ 1 2)))` | ✅ | ✅ | Works on both
 78 | `!(noreduce-eq (+ 1 2) (+ 1 2))` | ✅ | ❌ | MeTTa True; PeTTa unevaluated
 79 | `!(noreduce-eq (+ 1 2) 3)` | ✅ | ❌ | MeTTa False; PeTTa duplicates True
 
@@ -141,7 +142,7 @@ No | Test Case | MeTTa | PeTTa | Observations
 81 | `!(union (superpose (a b b c)) (superpose (b c c d)))` | ✅ | ❌ | Works in MeTTa; PeTTa error in lists:union/3
 82 | `!(intersection (superpose (a b c c)) (superpose (b c c c d)))` | ✅ | ❌ | Works in MeTTa; PeTTa unsupported
 83 | `!(subtraction (superpose (a b b c)) (superpose (b c c d)))` | ✅ | ❌ | Works in MeTTa; PeTTa unsupported
-84 | `!(unique-atom (a b c d d))` | ✅ | ❌ | Works in MeTTa; PeTTa unsupported
-85 | `!(union-atom (a b b c) (b c c d))` | ✅ | ❌ | Works in MeTTa; PeTTa unsupported
-86 | `!(intersection-atom (a b c c) (b c c c d))` | ✅ | ❌ | Works in MeTTa; PeTTa unsupported
-87 | `!(subtraction-atom (a b b c) (b c c d))` | ✅ | ❌ | Works in MeTTa; PeTTa unsupported
+84 | `!(unique-atom (a b c d d))` | ✅ | ✅ | Works in MeTTa; PeTTa unsupported
+85 | `!(union-atom (a b b c) (b c c d))` | ✅ | ✅ | Works in MeTTa; PeTTa unsupported
+86 | `!(intersection-atom (a b c c) (b c c c d))` | ✅ | ✅ | Works in MeTTa; PeTTa unsupported
+87 | `!(subtraction-atom (a b b c) (b c c d))` | ✅ | ✅ | Works in MeTTa; PeTTa unsupported
