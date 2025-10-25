@@ -76,8 +76,6 @@ No | Test Case | MeTTa | PeTTa | Observations
 43 | `!(isinf-math 0.0)` | ✅ | ❌ | MeTTa False
 44 | `!(min-atom (2 6 7 4 9 3))` | ✅ | ❌ | MeTTa 2.0
 45 | `!(max-atom (2 6 7 4 9 3))` | ✅ | ❌ | MeTTa 9.0
-46 | `!(random-int &rng 2 9)` | ❌ | ❌ | Unevaluated in both (rng resource not available)
-47 | `!(random-float &rng 2 9)` | ❌ | ❌ | Unevaluated in both (rng resource not available)
 
 ### Non-deterministic Computation
 
