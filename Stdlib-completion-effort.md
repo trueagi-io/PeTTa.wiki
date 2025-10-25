@@ -142,7 +142,7 @@ No | Test Case | MeTTa | PeTTa | Observations
 81 | `!(union (superpose (a b b c)) (superpose (b c c d)))` | ✅ | ❌ | Works in MeTTa; PeTTa error in lists:union/3
 82 | `!(intersection (superpose (a b c c)) (superpose (b c c c d)))` | ✅ | ❌ | Works in MeTTa; PeTTa unsupported
 83 | `!(subtraction (superpose (a b b c)) (superpose (b c c d)))` | ✅ | ❌ | Works in MeTTa; PeTTa unsupported
-84 | `!(unique-atom (a b c d d))` | ✅ | ✅ | Works in MeTTa; PeTTa unsupported
-85 | `!(union-atom (a b b c) (b c c d))` | ✅ | ✅ | Works in MeTTa; PeTTa unsupported
-86 | `!(intersection-atom (a b c c) (b c c c d))` | ✅ | ✅ | Works in MeTTa; PeTTa unsupported
-87 | `!(subtraction-atom (a b b c) (b c c d))` | ✅ | ✅ | Works in MeTTa; PeTTa unsupported
+84 | `!(unique-atom (a b c d d))` | ✅ | ✅ | Works on both
+85 | `!(union-atom (a b b c) (b c c d))` | ✅ | ✅ | Works on both
+86 | `!(intersection-atom (a b c c) (b c c c d))` | ✅ | ✅ | Works on both
+87 | `!(subtraction-atom (a b b c) (b c c d))` | ✅ | ✅ | Works on both
