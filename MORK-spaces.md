@@ -34,7 +34,7 @@ Now one can try an example with MORK spaces via:
 ;Execute one MM2 exec step:
 !(mm2-exec &mork 1)
 
-;Query who sam is befriended with:
+;Query who sam is freund with:
 !(match &mork (freund sam $x) $x)
 ;tim
 ```
