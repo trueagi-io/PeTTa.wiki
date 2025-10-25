@@ -1,6 +1,6 @@
 **Usage**
 
-First install MORK: https://github.com/trueagi-io/MORK/wiki/Getting-started
+First install and compile MORK main branch: https://github.com/trueagi-io/MORK/wiki/Getting-started
 
 Install it in the same parent folder as where PeTTa is installed, e.g.
 
