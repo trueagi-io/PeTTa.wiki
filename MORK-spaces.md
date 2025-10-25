@@ -1,6 +1,6 @@
 MORK spaces can be manipulated the same way as other atom spaces, however are more scalable and provide additional machinery for efficient space-wide operations invoked via MM2 expressions.
 
-**Usage**
+**Installation**
 
 First install and compile MORK main branch: https://github.com/trueagi-io/MORK/wiki/Getting-started
 
@@ -20,7 +20,7 @@ Now one can try an example with MORK spaces via:
 
 `sh run.sh ./examples/zmorkspaceexec.metta`
 
-**Studying an example**
+**Usage**
 
 ```
 ;Adding to MORK space that sam is friend of tim:
