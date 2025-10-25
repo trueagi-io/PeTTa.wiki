@@ -1,3 +1,5 @@
+MORK spaces can be manipulated the same way as other atom spaces, however are more scalable and provide additional machinery for efficient space-wide operations invoked via MM2 expressions.
+
 **Usage**
 
 First install and compile MORK main branch: https://github.com/trueagi-io/MORK/wiki/Getting-started
