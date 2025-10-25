@@ -145,7 +145,3 @@ No | Test Case | MeTTa | PeTTa | Observations
 85 | `!(union-atom (a b b c) (b c c d))` | ✅ | ❌ | Works in MeTTa; PeTTa unsupported
 86 | `!(intersection-atom (a b c c) (b c c c d))` | ✅ | ❌ | Works in MeTTa; PeTTa unsupported
 87 | `!(subtraction-atom (a b b c) (b c c d))` | ✅ | ❌ | Works in MeTTa; PeTTa unsupported
-
-Notes
-- PeTTa consistently reports missing `library(nb_hashtbl)` at startup; many features appear unimplemented or disabled, leading to unevaluated forms or Prolog errors.
-- Some stdlib functions (random, list manipulation) may does not support on this  MeTTa (v 0.2.8) environment
