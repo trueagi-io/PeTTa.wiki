@@ -6,7 +6,7 @@ There will be fast iteration in the coming days to complete and correct Stdlib.
 
 No |              Test Case               |  MeTTa  | PeTTa |  Observations   
 ---|--------------------------------------|---------|-------|----
-1  | `!(bind! A B)`                       | ✅      | ❌    | Doesn't work on PeTTa
+1  | `!(bind! A B)`                       | ✅      | ❌    | Not implemented
 2  | `!(union-atom (1 2) (3 4))`          | ✅      | ✅    | Works on both
 3  | `!(cons-atom 0 (1 2 3))`             | ✅      | ✅    | Works on both
 4  | `!(intersection-atom (1 2) (3 4))`   | ✅      | ✅    | Works on both
@@ -24,14 +24,14 @@ Below are additional built-ins tested from the MeTTa stdlib pages. Each row show
 
 No | Test Case | MeTTa | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-11 | `(= (add 1 2) 3)` | ✅ | ✅ | Rule definition accepted; PeTTa shows Prolog clause translation
-12 | `!(id 5)` | ✅ | ✅ | Works on both
-13 | `!(=alpha (Father $X) (Father $Y))` | ✅ | ✅ | Both return True; different variable names considered alpha-equal
+11 | `(= (add 1 2) 3)` | ✅ | ✅ | Works on both
+12 | `!(id 5)` | ✅ | ✅ | Both return 5
+13 | `!(=alpha (Father $X) (Father $Y))` | ✅ | ✅ | Both return True
 14 | `!(=alpha (Father $X) (Son $X))` | ✅ | ✅ | Both return False
-15 | `!(assertEqual (+ 1 2) (- 6 3))` | ✅ | ❌ | PeTTa aborts; in MeTTa returns ()
-16 | `!(assertAlphaEqual (+ $x $y) (+ $a $b))` | ✅ | ❌ | PeTTa aborts before running
-17 | `!(assertEqualToResult (+ 1 2) 3)` | ✅ | ❌ | PeTTa aborts before running
-18 | `!(assertAlphaEqualToResult (adder) ($y))` with `(= (adder) $x)` | ✅ | ❌ | PeTTa aborts before running
+15 | `!(assertEqual (+ 1 2) (- 6 3))` | ✅ | ❌ | Not implemented
+16 | `!(assertAlphaEqual (+ $x $y) (+ $a $b))` | ✅ | ❌ | Not implemented
+17 | `!(assertEqualToResult (+ 1 2) 3)` | ✅ | ❌ | Not implemented
+18 | `!(assertAlphaEqualToResult (adder) ($y))` with `(= (adder) $x)` | ✅ | ❌ | Not implemented
 
 Notes: Intentionally failing variants of the assertions terminate both interpreters early, so they’re placed at the end of the test file.
 
