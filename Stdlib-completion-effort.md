@@ -96,7 +96,7 @@ No | Test Case | MeTTa | PeTTa | Observations
 56 | `!(match-types Atom Atom "Matched!" "Didn't match")` | ✅ | ❌ | Not implemented
 57 | `!(match-types Atom Number "Matched!" "Didn't match")` | ✅ | ❌ | Not implemented
 58 | `!(first-from-pair (A B))` | ✅ | ✅ | Works in both
-59 | `!(second-from-pair (A B))` | ❌ | ✅ | Not implemented
+59 | `!(second-from-pair (A B))` | ❌ | ✅ | Works only in PeTTa
 60 | `!(match-type-or True Number Bool)` | ✅ | ❌ | Not implemented
 
 ### List Manipulation
