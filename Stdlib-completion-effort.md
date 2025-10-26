@@ -4,7 +4,7 @@ There will be fast iteration in the coming days to complete and correct Stdlib.
 
 ## MeTTa vs PeTTa interpreter comparison and observations
 
-No |              Test Case               |  MeTTa  | PeTTa |  Observations   
+No |              Test Case               |  H-E  | PeTTa |  Observations   
 ---|--------------------------------------|---------|-------|----
 1  | `!(bind! A B)`                       | ✅      | ❌    | Not implemented
 2  | `!(union-atom (1 2) (3 4))`          | ✅      | ✅    | Works on both
