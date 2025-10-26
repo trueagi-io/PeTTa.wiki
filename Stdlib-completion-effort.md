@@ -102,10 +102,9 @@ No | Test Case | MeTTa | PeTTa | Observations
 
 No | Test Case | MeTTa | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-60 | `!(format-args (Probability of {} is {}%) (head 50))` | ❌ | ❌ | MeTTa reports wrong args; likely needs stdlib formatting context
-61 | `!(foldl-atom (1 2 3 4) 0 $acc $x (+ $acc $x))` |   ✅ | ❌ | Not available in current MeTTa env; PeTTa unsupported
-62 | `!(map-atom (1 2 3) $x (+ $x 1))` |✅| ❌ | Same as above
-63 | `!(filter-atom (1 2 3 4 5) $x (> $x 3))` | ✅| ❌ | Same as above
+61 | `!(foldl-atom (1 2 3 4) 0 $acc $x (+ $acc $x))` |   ✅ | ⚠️ | Fold variants work with functions in PeTTa
+62 | `!(map-atom (1 2 3) $x (+ $x 1))` |✅| ⚠️ | Map variants work with functions in PeTTa
+63 | `!(filter-atom (1 2 3 4 5) $x (> $x 3))` | ✅| ⚠️ | Filter variants work with functions in PeTTa
 
 ### Atomspace Interaction
 
