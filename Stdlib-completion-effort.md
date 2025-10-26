@@ -22,7 +22,7 @@ Below are additional built-ins tested from the MeTTa stdlib pages. Each row show
 
 ### Equality and Reduction
 
-No | Test Case | MeTTa | PeTTa | Observations
+No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 11 | `(= (add 1 2) 3)` | ✅ | ✅ | Works on both
 12 | `!(id 5)` | ✅ | ✅ | Both return 5
@@ -37,7 +37,7 @@ Notes: Intentionally failing variants of the assertions terminate both interpret
 
 ### Error Handling
 
-No | Test Case | MeTTa | PeTTa | Observations
+No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 19 | `!(Error (add "a" 2) BadType)` | ✅ | ❌ | Not planned
 20 | `!(if-error (Error 5 BadType) "Error!" "No error")` | ⚠️ | ❌ | Not planned
@@ -45,7 +45,7 @@ No | Test Case | MeTTa | PeTTa | Observations
 
 ### Evaluation Control
 
-No | Test Case | MeTTa | PeTTa | Observations
+No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 22 | `!(function (return 5))` | ✅ | ❌ | Not planned
 23 | `!(eval (double 5))` with `(= (double $x) (+ $x $x))` | ✅ | ✅ | Works in both
@@ -55,7 +55,7 @@ No | Test Case | MeTTa | PeTTa | Observations
 
 ### Mathematical Operations
 
-No | Test Case | MeTTa | PeTTa | Observations
+No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 27 | `!(pow-math 2 3)` | ✅ | ✅ | MeTTa 8.0
 28 | `!(sqrt-math 9)` | ✅ | ✅ | MeTTa 3.0
@@ -87,7 +87,7 @@ No | Test Case | MeTTa | PeTTa | Observations
 
 ### Type System
 
-No | Test Case | MeTTa | PeTTa | Observations
+No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 52 | `!(is-function (-> Atom Atom))` | ✅ | ✅ | Works in both
 53 | `!(is-function Atom)` | ✅ | ✅ | Works in both
@@ -101,7 +101,7 @@ No | Test Case | MeTTa | PeTTa | Observations
 
 ### List Manipulation
 
-No | Test Case | MeTTa | PeTTa | Observations
+No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 61 | `!(foldl-atom (1 2 3 4) 0 $acc $x (+ $acc $x))` |   ✅ | ⚠️ | Fold variants work with functions in PeTTa
 62 | `!(map-atom (1 2 3) $x (+ $x 1))` |✅| ⚠️ | Map variants work with functions in PeTTa
@@ -109,7 +109,7 @@ No | Test Case | MeTTa | PeTTa | Observations
 
 ### Atomspace Interaction
 
-No | Test Case | MeTTa | PeTTa | Observations
+No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 64 | `!(add-reduct &self (= (add) (+ 1 3)))` | ✅ | ❌ | Not implemented
 65 | `!(add-atom &self (= (add) (+ 1 3)))` | ✅ | ✅ | Works in both
@@ -126,7 +126,7 @@ No | Test Case | MeTTa | PeTTa | Observations
 
 ### Quoting
 
-No | Test Case | MeTTa | PeTTa | Observations
+No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 76 | `!(quote (+ 1 2))` | ✅ | ✅ | MeTTa returns quoted form; PeTTa also
 77 | `!(unquote (quote (+ 1 2)))` | ✅ | ❌ | MeTTa 3; PeTTa unevaluated why not use eval what does unquote different?
@@ -136,7 +136,7 @@ No | Test Case | MeTTa | PeTTa | Observations
 
 ### Set Operations
 
-No | Test Case | MeTTa | PeTTa | Observations
+No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 80 | `!(unique (superpose (a b c d d)))` | ✅ | ❌ | MeTTa `[d, c, b, a]`; PeTTa expands to unevaluated `(unique a)` etc.
 81 | `!(union (superpose (a b b c)) (superpose (b c c d)))` | ✅ | ❌ | Works in MeTTa; PeTTa error in lists:union/3
