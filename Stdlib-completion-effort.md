@@ -25,10 +25,10 @@ Below are additional built-ins tested from the MeTTa stdlib pages. Each row show
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 11 | `(= (add 1 2) 3)` | ✅ | ✅ | Works on both
-12 | `!(id 5)` | ✅ | ✅ | Both return 5
-13 | `!(=alpha (Father $X) (Father $Y))` | ✅ | ✅ | Both return True
-14 | `!(=alpha (Father $X) (Son $X))` | ✅ | ✅ | Both return False
-15 | `!(assertEqual (+ 1 2) (- 6 3))` | ✅ | ✅ | Passes in both
+12 | `!(id 5)` | ✅ | ✅ | Works on both
+13 | `!(=alpha (Father $X) (Father $Y))` | ✅ | ✅ | Works on both
+14 | `!(=alpha (Father $X) (Son $X))` | ✅ | ✅ | Works on both
+15 | `!(assertEqual (+ 1 2) (- 6 3))` | ✅ | ✅ | Works on both
 16 | `!(assertAlphaEqual (+ $x $y) (+ $a $b))` | ✅ | ❌ | Not implemented
 17 | `!(assertEqualToResult (+ 1 2) 3)` | ✅ | ❌ | Not implemented
 18 | `!(assertAlphaEqualToResult (adder) ($y))` with `(= (adder) $x)` | ✅ | ❌ | Not implemented
@@ -57,45 +57,45 @@ No | Test Case | H-E | PeTTa | Observations
 
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-27 | `!(pow-math 2 3)` | ✅ | ✅ | MeTTa 8.0
-28 | `!(sqrt-math 9)` | ✅ | ✅ | MeTTa 3.0
-29 | `!(abs-math -5)` | ✅ | ✅ | MeTTa 5
-30 | `!(log-math 10 100)` | ✅ | ✅ | MeTTa 2.0
-31 | `!(trunc-math 5.6)` | ✅ | ✅ | MeTTa 5.0
-32 | `!(ceil-math 5.2)` | ✅ | ✅ | MeTTa 6.0
-33 | `!(floor-math 5.8)` | ✅ | ✅ | MeTTa 5.0
-34 | `!(round-math 5.4)` | ✅ | ✅ | MeTTa 5.0
-35 | `!(round-math 5.6)` | ✅ | ✅ | MeTTa 6.0
-36 | `!(sin-math 0)` | ✅ | ✅ | MeTTa 0.0
-37 | `!(asin-math 0)` | ✅ | ✅ | MeTTa 0.0
-38 | `!(cos-math 0)` | ✅ | ✅ | MeTTa 1.0
-39 | `!(acos-math 1)` | ✅ | ✅ | MeTTa 0.0
-40 | `!(tan-math 0)` | ✅ | ✅ | MeTTa 0.0
-41 | `!(atan-math 0)` | ✅ | ✅ | MeTTa 0.0
-42 | `!(isnan-math 0.0)` | ✅ | ✅ | MeTTa False
-43 | `!(isinf-math 0.0)` | ✅ | ✅ | MeTTa False
-44 | `!(min-atom (2 6 7 4 9 3))` | ✅ | ✅ | MeTTa 2.0
-45 | `!(max-atom (2 6 7 4 9 3))` | ✅ | ✅ | MeTTa 9.0
+27 | `!(pow-math 2 3)` | ✅ | ✅ | Works on both
+28 | `!(sqrt-math 9)` | ✅ | ✅ | Works on both
+29 | `!(abs-math -5)` | ✅ | ✅ | Works on both
+30 | `!(log-math 10 100)` | ✅ | ✅ | Works on both
+31 | `!(trunc-math 5.6)` | ✅ | ✅ | Works on both
+32 | `!(ceil-math 5.2)` | ✅ | ✅ | Works on both
+33 | `!(floor-math 5.8)` | ✅ | ✅ | Works on both
+34 | `!(round-math 5.4)` | ✅ | ✅ | Works on both
+35 | `!(round-math 5.6)` | ✅ | ✅ | Works on both
+36 | `!(sin-math 0)` | ✅ | ✅ | Works on both
+37 | `!(asin-math 0)` | ✅ | ✅ | Works on both
+38 | `!(cos-math 0)` | ✅ | ✅ | Works on both
+39 | `!(acos-math 1)` | ✅ | ✅ | Works on both
+40 | `!(tan-math 0)` | ✅ | ✅ | Works on both
+41 | `!(atan-math 0)` | ✅ | ✅ | Works on both
+42 | `!(isnan-math 0.0)` | ✅ | ✅ | Works on both
+43 | `!(isinf-math 0.0)` | ✅ | ✅ | Works on both
+44 | `!(min-atom (2 6 7 4 9 3))` | ✅ | ✅ | Works on both
+45 | `!(max-atom (2 6 7 4 9 3))` | ✅ | ✅ | Works on both
 
 ### Non-deterministic Computation
 
 No | Test Case | MeTTa | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-48 | `!(superpose (A B C))` | ✅ | ✅ | MeTTa returns nondet A,B,C; PeTTa prints `A B C`
-49 | `!(collapse (superpose (A B C)))` | ✅ | ✅ | MeTTa `(A B C)`; PeTTa `((A B C))`
+48 | `!(superpose (A B C))` | ✅ | ✅ | Works on both
+49 | `!(collapse (superpose (A B C)))` | ✅ | ✅ | Works on both
 
 
 ### Type System
 
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-52 | `!(is-function (-> Atom Atom))` | ✅ | ✅ | Works in both
-53 | `!(is-function Atom)` | ✅ | ✅ | Works in both
+52 | `!(is-function (-> Atom Atom))` | ✅ | ✅ | Works on both
+53 | `!(is-function Atom)` | ✅ | ✅ | Works on both
 54 | `!(type-cast A type1 &self)` with `(: type1 Type)` | ✅ | ❌ | Not implemented
 55 | `!(type-cast 1 type1 &self)` | ✅ | ❌ | Not implemented
 56 | `!(match-types Atom Atom "Matched!" "Didn't match")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditons not planned, use `(= (match-types $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
 57 | `!(match-types Atom Number "Matched!" "Didn't match")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditons not planned, use `(= (match-types $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
-58 | `!(first-from-pair (A B))` | ✅ | ✅ | Works in both
+58 | `!(first-from-pair (A B))` | ✅ | ✅ | Works on both
 59 | `!(second-from-pair (A B))` | ❌ | ✅ | Works only in PeTTa
 60 | `!(match-type-or True Number Bool)` | ✅ | ❌ | Not implemented
 
@@ -112,17 +112,17 @@ No | Test Case | H-E | PeTTa | Observations
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 64 | `!(add-reduct &self (= (add) (+ 1 3)))` | ✅ | ❌ | Not implemented
-65 | `!(add-atom &self (= (add) (+ 1 3)))` | ✅ | ✅ | Works in both
+65 | `!(add-atom &self (= (add) (+ 1 3)))` | ✅ | ✅ | Works on both
 66 | `!(get-type 1)` | ✅ | ✅ | Works in both
 67 | `(: a A)` then `!(get-type-space &self a)` | ✅ | ❌ | Not implemented
 68 | `!(get-metatype True)` | ✅ | ✅ | Grounded in MeTTa; `(Grounded)` in PeTTa
 69 | `!(get-metatype (a b))` | ✅ | ✅ | Expression
 70 | `!(if-equal 1 1 "Equal" "Not Equal")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditons not planned, use `(= (if-equal $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
-71 | `!(new-space)` | ✅ | ✅ | Returns new space ref in MeTTa; PeTTa unevaluated yet new spaces can be manipulated nevertheless
-72 | `!(bind! state (new-state rest))` | ✅ | ✅ | so far implemented in MeTTa in ./examples/states.metta
-73 | `!(change-state! state active)` then `!(get-state state)` | ✅ | ✅ | so far implemented in MeTTa in ./examples/states.metta
-74 | `!(get-atoms &self)` | ✅ | ✅ | MeTTa lists atoms; PeTTa too
-75 | `!(match &self (= (add) (+ $x $y)) $x)` | ✅ | ✅ | MeTTa returns `1, 4`; PeTTa prints `1 1 4`
+71 | `!(new-space)` | ✅ | ⚠️ | Returns new space ref in MeTTa; PeTTa unevaluated yet new spaces can be manipulated nevertheless
+72 | `!(bind! state (new-state rest))` | ✅ | ⚠️ | so far implemented in MeTTa in ./examples/states.metta
+73 | `!(change-state! state active)` then `!(get-state state)` | ✅ | ⚠️ | so far implemented in MeTTa in ./examples/states.metta
+74 | `!(get-atoms &self)` | ✅ | ✅ | Works on both
+75 | `!(match &self (= (add) (+ $x $y)) $x)` | ✅ | ✅ | Works on both
 
 ### Quoting
 
