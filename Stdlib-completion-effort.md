@@ -138,10 +138,10 @@ No | Test Case | H-E | PeTTa | Observations
 
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-80 | `!(unique (superpose (a b c d d)))` | ✅ | ❌ | Currently incompatible
-81 | `!(union (superpose (a b b c)) (superpose (b c c d)))` | ✅ | ❌ | Currently incompatible
-82 | `!(intersection (superpose (a b c c)) (superpose (b c c c d)))` | ✅ | ❌ | Currently incompatible
-83 | `!(subtraction (superpose (a b b c)) (superpose (b c c d)))` | ✅ | ❌ | Currently incompatible
+80 | `!(unique (superpose (a b c d d)))` | ✅ | ⚠️ | Currently incompatible
+81 | `!(union (superpose (a b b c)) (superpose (b c c d)))` | ✅ | ⚠️ | Currently incompatible
+82 | `!(intersection (superpose (a b c c)) (superpose (b c c c d)))` | ✅ | ⚠️ | Currently incompatible
+83 | `!(subtraction (superpose (a b b c)) (superpose (b c c d)))` | ✅ | ⚠️ | Currently incompatible
 84 | `!(unique-atom (a b c d d))` | ✅ | ✅ | Works on both
 85 | `!(union-atom (a b b c) (b c c d))` | ✅ | ✅ | Works on both
 86 | `!(intersection-atom (a b c c) (b c c c d))` | ✅ | ✅ | Works on both
