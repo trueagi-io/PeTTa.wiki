@@ -91,13 +91,13 @@ No | Test Case | MeTTa | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 52 | `!(is-function (-> Atom Atom))` | ✅ | ✅ | Works in both
 53 | `!(is-function Atom)` | ✅ | ✅ | Works in both
-54 | `!(type-cast A type1 &self)` with `(: type1 Type)` | ✅ | ❌ | PeTTa unevaluated
-55 | `!(type-cast 1 type1 &self)` | ✅ | ❌ | MeTTa returns Error (BadType); PeTTa unevaluated
-56 | `!(match-types Atom Atom "Matched!" "Didn't match")` | ✅ | ❌ | MeTTa "Matched!"
-57 | `!(match-types Atom Number "Matched!" "Didn't match")` | ✅ | ❌ | MeTTa "Didn't match"
+54 | `!(type-cast A type1 &self)` with `(: type1 Type)` | ✅ | ❌ | Not implemented
+55 | `!(type-cast 1 type1 &self)` | ✅ | ❌ | Not implemented
+56 | `!(match-types Atom Atom "Matched!" "Didn't match")` | ✅ | ❌ | Not implemented
+57 | `!(match-types Atom Number "Matched!" "Didn't match")` | ✅ | ❌ | Not implemented
 58 | `!(first-from-pair (A B))` | ✅ | ✅ | Works in both
-59 | `!(second-from-pair (A B))` | ❌ | ✅ | Works only in PeTTa
-60 | `!(match-type-or True Number Bool)` | ✅ | ❌ | MeTTa True/False as per docs
+59 | `!(second-from-pair (A B))` | ❌ | ✅ | Not implemented
+60 | `!(match-type-or True Number Bool)` | ✅ | ❌ | Not implemented
 
 ### List Manipulation
 
@@ -111,10 +111,10 @@ No | Test Case | MeTTa | PeTTa | Observations
 
 No | Test Case | MeTTa | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-64 | `!(add-reduct &self (= (add) (+ 1 3)))` | ✅ | ❌ | MeTTa adds reduced rule; PeTTa unevaluated
-65 | `!(add-atom &self (= (add) (+ 1 3)))` | ✅ | ✅ | Adds unreduced atom; PeTTa prints true/unevaluated mix
-66 | `!(get-type 1)` | ✅ | ✅ | Number in MeTTa; `(Number)` in PeTTa
-67 | `(: a A)` then `!(get-type-space &self a)` | ✅ | ❌ | MeTTa A; PeTTa unevaluated
+64 | `!(add-reduct &self (= (add) (+ 1 3)))` | ✅ | ❌ | Not implemented
+65 | `!(add-atom &self (= (add) (+ 1 3)))` | ✅ | ✅ | Works in both
+66 | `!(get-type 1)` | ✅ | ✅ | Works in both
+67 | `(: a A)` then `!(get-type-space &self a)` | ✅ | ❌ | Not implemented
 68 | `!(get-metatype True)` | ✅ | ✅ | Grounded in MeTTa; `(Grounded)` in PeTTa
 69 | `!(get-metatype (a b))` | ✅ | ✅ | Expression
 70 | `!(if-equal 1 1 "Equal" "Not Equal")` | ✅ | ❌ | MeTTa "Equal"; PeTTa unevaluated
