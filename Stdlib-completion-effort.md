@@ -129,8 +129,8 @@ No | Test Case | H-E | PeTTa | Observations
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 76 | `!(quote (+ 1 2))` | ✅ | ✅ | MeTTa returns quoted form; PeTTa also
-77 | `!(unquote (quote (+ 1 2)))` | ✅ | ❌ | MeTTa 3; PeTTa unevaluated why not use eval what does unquote different?
-77 | `!(eval (quote (+ 1 2)))` | ✅ | ✅ | Works on both
+77 | `!(unquote (quote (+ 1 2)))` | ✅ | ❌ | Works only in H-E. But why not just eval?
+77 | `!(eval (quote (+ 1 2)))` | ❌ | ✅ | Works only in PeTTa
 78 | `!(noreduce-eq (+ 1 2) (+ 1 2))` | ✅ | ⚠️ | Ad-hoc equalities not planned, just use `(== (quote (+ 1 2)) (quote (+ 1 2)))`
 79 | `!(noreduce-eq (+ 1 2) 3)` | ✅ | ⚠️ | Ad-hoc equalities not planned, just use `(== (quote (+ 1 2)) (quote 3))`
 
