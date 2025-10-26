@@ -89,8 +89,8 @@ No | Test Case | MeTTa | PeTTa | Observations
 
 No | Test Case | MeTTa | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-52 | `!(is-function (-> Atom Atom))` | ✅ | ✅ | PeTTa unevaluated
-53 | `!(is-function Atom)` | ✅ | ✅ | MeTTa False; PeTTa unevaluated
+52 | `!(is-function (-> Atom Atom))` | ✅ | ✅ | Works in both
+53 | `!(is-function Atom)` | ✅ | ✅ | Works in both
 54 | `!(type-cast A type1 &self)` with `(: type1 Type)` | ✅ | ❌ | PeTTa unevaluated
 55 | `!(type-cast 1 type1 &self)` | ✅ | ❌ | MeTTa returns Error (BadType); PeTTa unevaluated
 56 | `!(match-types Atom Atom "Matched!" "Didn't match")` | ✅ | ❌ | MeTTa "Matched!"
