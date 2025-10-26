@@ -33,8 +33,6 @@ No | Test Case | H-E | PeTTa | Observations
 17 | `!(assertEqualToResult (+ 1 2) 3)` | ✅ | ❌ | Not implemented
 18 | `!(assertAlphaEqualToResult (adder) ($y))` with `(= (adder) $x)` | ✅ | ❌ | Not implemented
 
-Notes: Intentionally failing variants of the assertions terminate both interpreters early, so they’re placed at the end of the test file.
-
 ### Error Handling
 
 No | Test Case | H-E | PeTTa | Observations
