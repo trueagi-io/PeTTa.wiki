@@ -38,7 +38,7 @@ No | Test Case | H-E | PeTTa | Observations
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 19 | `!(Error (add "a" 2) BadType)` | ✅ | ❌ | Not planned
-20 | `!(if-error (Error 5 BadType) "Error!" "No error")` | ⚠️ | ❌ | Ad-hoc if-variants with specialized conditons not planned, use `(= (if-error $X $A $B) (if (== (car-atom $X) Error) $A $B))` if needed.
+20 | `!(if-error (Error 5 BadType) "Error!" "No error")` | ⚠️ | ⚠️ | Ad-hoc if-variants with specialized conditons not planned, use `(= (if-error $X $A $B) (if (== (car-atom $X) Error) $A $B))` if needed.
 21 | `!(return-on-error (Error 5 BadType) 6)` | ⚠️ | ❌ | Not planned
 
 ### Evaluation Control
