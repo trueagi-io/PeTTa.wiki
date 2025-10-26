@@ -28,7 +28,7 @@ No | Test Case | MeTTa | PeTTa | Observations
 12 | `!(id 5)` | ✅ | ✅ | Both return 5
 13 | `!(=alpha (Father $X) (Father $Y))` | ✅ | ✅ | Both return True
 14 | `!(=alpha (Father $X) (Son $X))` | ✅ | ✅ | Both return False
-15 | `!(assertEqual (+ 1 2) (- 6 3))` | ✅ | ❌ | Not implemented
+15 | `!(assertEqual (+ 1 2) (- 6 3))` | ✅ | ✅ | Passes in both
 16 | `!(assertAlphaEqual (+ $x $y) (+ $a $b))` | ✅ | ❌ | Not implemented
 17 | `!(assertEqualToResult (+ 1 2) 3)` | ✅ | ❌ | Not implemented
 18 | `!(assertAlphaEqualToResult (adder) ($y))` with `(= (adder) $x)` | ✅ | ❌ | Not implemented
