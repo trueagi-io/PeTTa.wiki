@@ -28,10 +28,10 @@ No | Test Case | H-E | PeTTa | Observations
 12 | `!(id 5)` | ✅ | ✅ | Works on both
 13 | `!(=alpha (Father $X) (Father $Y))` | ✅ | ✅ | Works on both
 14 | `!(=alpha (Father $X) (Son $X))` | ✅ | ✅ | Works on both
-15 | `!(assertEqual (+ 1 2) (- 6 3))` | ✅ | ⚠️ | Ad-hoc assert-variants with specialized conditons not planned, use `(= (assertEqual $A $B) (assert (== $A $B)))` if needed.
-16 | `!(assertAlphaEqual (+ $x $y) (+ $a $b))` | ✅ | ⚠️ | Ad-hoc assert-variants with specialized conditons not planned, use `(= (assertAlphaEqual $A $B) (assert (=alpha $A $B)))` if needed.
-17 | `!(assertEqualToResult (+ 1 2) 3)` | ✅ | ❌ | Not implemented
-18 | `!(assertAlphaEqualToResult (adder) ($y))` with `(= (adder) $x)` | ✅ | ❌ | Not implemented
+15 | `!(assertEqual (+ 1 2) (- 6 3))` | ✅ | ⚠️ | Ad-hoc assert-variants with specialized conditions not planned, use `(= (assertEqual $A $B) (assert (== $A $B)))` if needed.
+16 | `!(assertAlphaEqual (+ $x $y) (+ $a $b))` | ✅ | ⚠️ | Ad-hoc assert-variants with specialized conditions not planned, use `(= (assertAlphaEqual $A $B) (assert (=alpha $A $B)))` if needed.
+17 | `!(assertEqualToResult (+ 1 2) 3)` | ✅ | ❌ | Ad-hoc assert-variants with specialized conditions not planned, MeTTa implementation anyone?
+18 | `!(assertAlphaEqualToResult (adder) ($y))` with `(= (adder) $x)` | ✅ | ❌ | Ad-hoc assert-variants with specialized conditions not planned, MeTTa implementation anyone?
 
 ### Error Handling
 
