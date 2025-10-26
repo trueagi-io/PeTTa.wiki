@@ -57,7 +57,7 @@ No | Test Case | MeTTa | PeTTa | Observations
 
 No | Test Case | MeTTa | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-27 | `!(pow-math 2 3)` | ✅ | ✅ | MeTTa 8.0; PeTTa unevaluated
+27 | `!(pow-math 2 3)` | ✅ | ✅ | MeTTa 8.0
 28 | `!(sqrt-math 9)` | ✅ | ✅ | MeTTa 3.0
 29 | `!(abs-math -5)` | ✅ | ✅ | MeTTa 5
 30 | `!(log-math 10 100)` | ✅ | ✅ | MeTTa 2.0
