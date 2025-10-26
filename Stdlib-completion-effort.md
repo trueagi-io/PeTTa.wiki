@@ -38,8 +38,8 @@ No | Test Case | H-E | PeTTa | Observations
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 19 | `!(Error (add "a" 2) BadType)` | ✅ | ✅ | Works in both, but for an expression to return an error instead of returning (empty) it must use catch, e.g. `(catch (+ a 2))`.
-20 | `!(if-error (Error 5 BadType) "Error!" "No error")` | ⚠️ | ⚠️ | Ad-hoc if-variants with specialized conditons not planned, use `(= (if-error $X $A $B) (if (== (car-atom $X) Error) $A $B))` if needed.
-21 | `!(return-on-error (Error 5 BadType) 6)` | ⚠️ | ⚠️ | Ad-hoc if-variants with specialized conditons not planned, use `(= (return-on-error $result $B) (if-error $result $result $B))` if needed.
+20 | `!(if-error (Error 5 BadType) "Error!" "No error")` | ⚠️ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (if-error $X $A $B) (if (== (car-atom $X) Error) $A $B))` if needed.
+21 | `!(return-on-error (Error 5 BadType) 6)` | ⚠️ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (return-on-error $result $B) (if-error $result $result $B))` if needed.
 
 ### Evaluation Control
 
@@ -49,7 +49,7 @@ No | Test Case | H-E | PeTTa | Observations
 23 | `!(eval (double 5))` with `(= (double $x) (+ $x $x))` | ✅ | ✅ | Works in both
 24 | `!(evalc (+ 5 5) &self)` | ✅ | ❌ | Not planned
 25 | `!(chain (+ 2 3) $x (* $x 2))` | ✅ | ✅ | Works in both
-26 | `!(for-each-in-atom (1 3 5 62 2 5) print-each)` | ✅ | ❌ | Not implemented
+26 | `!(for-each-in-atom (1 3 5 62 2 5) println!)` | ✅ | ⚠️ | Ad-hoc map variants not planned, use `(= (for-each-in-atom $L $f) (map-flat $L $f))` if needed.
 
 ### Mathematical Operations
 
@@ -91,8 +91,8 @@ No | Test Case | H-E | PeTTa | Observations
 53 | `!(is-function Atom)` | ✅ | ✅ | Works on both
 54 | `!(type-cast A type1 &self)` with `(: type1 Type)` | ✅ | ❌ | Not implemented
 55 | `!(type-cast 1 type1 &self)` | ✅ | ❌ | Not implemented
-56 | `!(match-types Atom Atom "Matched!" "Didn't match")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditons not planned, use `(= (match-types $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
-57 | `!(match-types Atom Number "Matched!" "Didn't match")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditons not planned, use `(= (match-types $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
+56 | `!(match-types Atom Atom "Matched!" "Didn't match")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (match-types $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
+57 | `!(match-types Atom Number "Matched!" "Didn't match")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (match-types $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
 58 | `!(first-from-pair (A B))` | ✅ | ✅ | Works on both
 59 | `!(second-from-pair (A B))` | ❌ | ✅ | Works only in PeTTa
 60 | `!(match-type-or True Number Bool)` | ✅ | ❌ | Not implemented
@@ -115,7 +115,7 @@ No | Test Case | H-E | PeTTa | Observations
 67 | `(: a A)` then `!(get-type-space &self a)` | ✅ | ❌ | Not implemented
 68 | `!(get-metatype True)` | ✅ | ✅ | Grounded in MeTTa; `(Grounded)` in PeTTa
 69 | `!(get-metatype (a b))` | ✅ | ✅ | Expression
-70 | `!(if-equal 1 1 "Equal" "Not Equal")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditons not planned, use `(= (if-equal $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
+70 | `!(if-equal 1 1 "Equal" "Not Equal")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (if-equal $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
 71 | `!(new-space)` | ✅ | ⚠️ | Returns new space ref in MeTTa; PeTTa unevaluated yet new spaces can be manipulated nevertheless
 72 | `!(bind! state (new-state rest))` | ✅ | ⚠️ | so far implemented in MeTTa in ./examples/states.metta
 73 | `!(change-state! state active)` then `!(get-state state)` | ✅ | ⚠️ | so far implemented in MeTTa in ./examples/states.metta
@@ -129,8 +129,8 @@ No | Test Case | H-E | PeTTa | Observations
 76 | `!(quote (+ 1 2))` | ✅ | ✅ | MeTTa returns quoted form; PeTTa also
 77 | `!(unquote (quote (+ 1 2)))` | ✅ | ❌ | Works only in H-E. But why not just eval as Lisps do?
 77 | `!(eval (quote (+ 1 2)))` | ❌ | ✅ | Works only in PeTTa
-78 | `!(noreduce-eq (+ 1 2) (+ 1 2))` | ✅ | ⚠️ | Ad-hoc equalities not planned, just use `(== (quote (+ 1 2)) (quote (+ 1 2)))`
-79 | `!(noreduce-eq (+ 1 2) 3)` | ✅ | ⚠️ | Ad-hoc equalities not planned, just use `(== (quote (+ 1 2)) (quote 3))`
+78 | `!(noreduce-eq (+ 1 2) (+ 1 2))` | ✅ | ⚠️ | Ad-hoc qualities not planned, just use `(== (quote (+ 1 2)) (quote (+ 1 2)))`
+79 | `!(noreduce-eq (+ 1 2) 3)` | ✅ | ⚠️ | Ad-hoc qualities not planned, just use `(== (quote (+ 1 2)) (quote 3))`
 
 ### Set Operations
 
