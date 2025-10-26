@@ -35,7 +35,7 @@ No | Test Case | MeTTa | PeTTa | Observations
 
 Notes: Intentionally failing variants of the assertions terminate both interpreters early, so they’re placed at the end of the test file.
 
-### Error Handling [NOT PLANNED]
+### Error Handling
 
 No | Test Case | MeTTa | PeTTa | Observations
 ---|-----------|-------|-------|-------------
