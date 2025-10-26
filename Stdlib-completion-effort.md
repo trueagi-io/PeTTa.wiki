@@ -39,9 +39,9 @@ Notes: Intentionally failing variants of the assertions terminate both interpret
 
 No | Test Case | MeTTa | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-19 | `!(Error (add "a" 2) BadType)` | ✅ | ❌ | MeTTa constructs an Error atom but halts subsequent evaluation; PeTTa unsupported
-20 | `!(if-error (Error 5 BadType) "Error!" "No error")` | ⚠️ | ❌ | Blocked by prior Error halting MeTTa run; PeTTa unsupported
-21 | `!(return-on-error (Error 5 BadType) 6)` | ⚠️ | ❌ | Same as above
+19 | `!(Error (add "a" 2) BadType)` | ✅ | ❌ | Not planned
+20 | `!(if-error (Error 5 BadType) "Error!" "No error")` | ⚠️ | ❌ | Not planned
+21 | `!(return-on-error (Error 5 BadType) 6)` | ⚠️ | ❌ | Not planned
 
 ### Evaluation Control
 
