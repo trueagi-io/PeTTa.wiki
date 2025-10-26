@@ -95,7 +95,7 @@ No | Test Case | H-E | PeTTa | Observations
 57 | `!(match-types Atom Number "Matched!" "Didn't match")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (match-types $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
 58 | `!(first-from-pair (A B))` | ✅ | ✅ | Works on both
 59 | `!(second-from-pair (A B))` | ❌ | ✅ | Works only in PeTTa
-60 | `!(match-type-or True Number Bool)` | ✅ | ❌ | Ad-hoc if-variants with specialized conditions not planned, use `(= (match-type-or $value $type1 $type2) (match-types $type1 $type2 True $value))`
+60 | `!(match-type-or True Number Bool)` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (match-type-or $value $type1 $type2) (match-types $type1 $type2 True $value))`
 
 ### List Manipulation
 
