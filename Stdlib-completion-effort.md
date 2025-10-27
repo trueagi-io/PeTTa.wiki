@@ -45,9 +45,9 @@ No | Test Case | H-E | PeTTa | Observations
 
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-22 | `!(function (return 5))` | ✅ | ❌ | Not planned
+22 | `!(function (return 5))` | ✅ | ❌ | Not planned.
 23 | `!(eval (double 5))` with `(= (double $x) (+ $x $x))` | ✅ | ✅ | Works in both
-24 | `!(evalc (+ 5 5) &self)` | ✅ | ❌ | Not planned
+24 | `!(evalc (+ 5 5) &self)` | ✅ | ❌ | Not planned.
 25 | `!(chain (+ 2 3) $x (* $x 2))` | ✅ | ✅ | Works in both
 26 | `!(for-each-in-atom (1 3 5 62 2 5) println!)` | ✅ | ⚠️ | Ad-hoc map variants not planned, use `(= (for-each-in-atom $L $f) (map-flat $L $f))` if needed.
 
@@ -89,8 +89,8 @@ No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 52 | `!(is-function (-> Atom Atom))` | ✅ | ✅ | Works on both
 53 | `!(is-function Atom)` | ✅ | ✅ | Works on both
-54 | `!(type-cast A type1 &self)` with `(: type1 Type)` | ✅ | ❌ | Not planned
-55 | `!(type-cast 1 type1 &self)` | ✅ | ❌ | Not planned
+54 | `!(type-cast A type1 &self)` with `(: type1 Type)` | ✅ | ❌ | Not planned.
+55 | `!(type-cast 1 type1 &self)` | ✅ | ❌ | Not planned.
 56 | `!(match-types Atom Atom "Matched!" "Didn't match")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (match-types $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
 57 | `!(match-types Atom Number "Matched!" "Didn't match")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (match-types $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
 58 | `!(first-from-pair (A B))` | ✅ | ✅ | Works on both
