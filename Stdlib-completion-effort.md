@@ -36,7 +36,7 @@ No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 15 | `!(assertEqual (+ 1 2) (- 6 3))` | ✅ | ✅ | Works via `!(import! &self lib_he)`
 16 | `!(assertAlphaEqual (h $x $y) (h $a $b))` | ✅ | ✅ | Works via `!(import! &self lib_he)`
-16 | `!(assertAlphaEqual (+ $x $y) (+ $a $b))` | ✅ | ⚠️ | Works via `!(import! &self lib_he)` but with quoted inputs.
+16 | `!(assertAlphaEqual (+ $x $y) (+ $a $b))` | ✅ | ⚠️ | Needs `!(import! &self lib_he)` but with quote since `+` does not typecheck for performance reasons.
 17 | `!(assertEqualToResult (+ 1 2) 3)` | ✅ | ❌ | MeTTa implementation anyone?
 18 | `!(assertAlphaEqualToResult (adder) ($y))` with `(= (adder) $x)` | ✅ | ❌ | MeTTa implementation anyone?
 
@@ -117,7 +117,7 @@ No | Test Case | H-E | PeTTa | Observations
 
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-59 | `!(add-reduct &self (= (add) (+ 1 3)))` | ✅ | ⚠️ | Works via `!(import! &self lib_he)` but with quoted inputs.
+59 | `!(add-reduct &self (= (add) (+ 1 3)))` | ✅ | ✅ | Works via `!(import! &self lib_he)`
 60 | `!(add-atom &self (= (add) (+ 1 3)))` | ✅ | ✅ | Works on both
 61 | `!(get-type 1)` | ✅ | ✅ | Works in both
 62 | `(: a A)` then `!(get-type-space &self a)` | ✅ | ❌ | Not planned.
@@ -133,11 +133,10 @@ No | Test Case | H-E | PeTTa | Observations
 
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-70 | `!(quote (+ 1 2))` | ✅ | ⚠️ | MeTTa returns `(quote (+ 1 2))`, PeTTa returns `(+ 1 2)` unreduced.
-71 | `!(unquote (quote (+ 1 2)))` | ✅ | ❌ | Not planned.
-72 | `!(eval (quote (+ 1 2)))` | ❌ | ✅ | Works only in PeTTa
-73 | `!(noreduce-eq (+ 1 2) (+ 1 2))` | ✅ | ⚠️ | Ad-hoc equalities not planned, just use `(== (quote (+ 1 2)) (quote (+ 1 2)))`
-74 | `!(noreduce-eq (+ 1 2) 3)` | ✅ | ⚠️ | Ad-hoc equalities not planned, just use `(== (quote (+ 1 2)) (quote 3))`
+70 | `!(quote (+ 1 2))` | ✅ | ✅ | MeTTa returns `(quote (+ 1 2))`, PeTTa returns `(+ 1 2)` unreduced.
+71 | `!(unquote (quote (+ 1 2)))` | ✅ | ✅ | Works via `!(import! &self lib_he)`
+73 | `!(noreduce-eq (+ 1 2) (+ 1 2))` | ✅ | ✅ | Works via `!(import! &self lib_he)`
+74 | `!(noreduce-eq (+ 1 2) 3)` | ✅ | ✅ | Works via `!(import! &self lib_he)`
 
 ### Set Operations
 
