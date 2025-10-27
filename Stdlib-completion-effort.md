@@ -24,15 +24,21 @@ Below are additional built-ins tested from the MeTTa stdlib pages. Each row show
 
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-11 | `(= (add 1 2) 3)` | ✅ | ✅ | Works on both
-12 | `!(id 5)` | ✅ | ✅ | Works on both
-13 | `!(=alpha (Father $X) (Father $Y))` | ✅ | ✅ | Works on both
-14 | `!(=alpha (Father $X) (Son $X))` | ✅ | ✅ | Works on both
-15 | `!(if-equal 1 1 "Equal" "Not Equal")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (if-equal $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
-16 | `!(assertEqual (+ 1 2) (- 6 3))` | ✅ | ⚠️ | Ad-hoc assert-variants with specialized conditions not planned, use `(= (assertEqual $A $B) (assert (== $A $B)))` if needed.
-17 | `!(assertAlphaEqual (+ $x $y) (+ $a $b))` | ✅ | ⚠️ | Ad-hoc assert-variants with specialized conditions not planned, use `(= (assertAlphaEqual $A $B) (assert (=alpha $A $B)))` if needed.
-18 | `!(assertEqualToResult (+ 1 2) 3)` | ✅ | ❌ | Ad-hoc assert-variants with specialized conditions not planned, MeTTa implementation anyone?
-19 | `!(assertAlphaEqualToResult (adder) ($y))` with `(= (adder) $x)` | ✅ | ❌ | Ad-hoc assert-variants with specialized conditions not planned, MeTTa implementation anyone?
+10 | `(= (add 1 2) 3)` | ✅ | ✅ | Works on both
+11 | `!(id 5)` | ✅ | ✅ | Works on both
+12 | `!(=alpha (Father $X) (Father $Y))` | ✅ | ✅ | Works on both
+13 | `!(=alpha (Father $X) (Son $X))` | ✅ | ✅ | Works on both
+14 | `!(if-equal 1 1 "Equal" "Not Equal")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (if-equal $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
+
+### Assertions
+
+No | Test Case | H-E | PeTTa | Observations
+---|-----------|-------|-------|-------------
+15 | `!(assertEqual (+ 1 2) (- 6 3))` | ✅ | ⚠️ | Ad-hoc assert-variants with specialized conditions not planned, use `(= (assertEqual $A $B) (assert (== $A $B)))` if needed.
+16 | `!(assertAlphaEqual (+ $x $y) (+ $a $b))` | ✅ | ⚠️ | Ad-hoc assert-variants with specialized conditions not planned, use `(= (assertAlphaEqual $A $B) (assert (=alpha $A $B)))` if needed.
+17 | `!(assertEqualToResult (+ 1 2) 3)` | ✅ | ❌ | Ad-hoc assert-variants with specialized conditions not planned, MeTTa implementation anyone?
+18 | `!(assertAlphaEqualToResult (adder) ($y))` with `(= (adder) $x)` | ✅ | ❌ | Ad-hoc assert-variants with specialized conditions not planned, MeTTa implementation anyone?
+
 
 ### Error Handling
 
@@ -80,67 +86,67 @@ No | Test Case | H-E | PeTTa | Observations
 
 No | Test Case | MeTTa | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-48 | `!(superpose (A B C))` | ✅ | ✅ | Works on both
-49 | `!(collapse (superpose (A B C)))` | ✅ | ✅ | Works on both
+46 | `!(superpose (A B C))` | ✅ | ✅ | Works on both
+47 | `!(collapse (superpose (A B C)))` | ✅ | ✅ | Works on both
 
 
 ### Type System
 
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-52 | `!(is-function (-> Atom Atom))` | ✅ | ✅ | Works on both
-53 | `!(is-function Atom)` | ✅ | ✅ | Works on both
-54 | `!(type-cast A type1 &self)` with `(: type1 Type)` | ✅ | ❌ | Not planned.
-55 | `!(type-cast 1 type1 &self)` | ✅ | ❌ | Not planned.
-56 | `!(match-types Atom Atom "Matched!" "Didn't match")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (match-types $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
-57 | `!(match-types Atom Number "Matched!" "Didn't match")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (match-types $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
-58 | `!(first-from-pair (A B))` | ✅ | ✅ | Works on both
-59 | `!(second-from-pair (A B))` | ❌ | ✅ | Works only in PeTTa
-60 | `!(match-type-or True Number Bool)` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (match-type-or $value $type1 $type2) (match-types $type1 $type2 True $value))`
+48 | `!(is-function (-> Atom Atom))` | ✅ | ✅ | Works on both
+49 | `!(is-function Atom)` | ✅ | ✅ | Works on both
+50 | `!(type-cast A type1 &self)` with `(: type1 Type)` | ✅ | ❌ | Not planned.
+51 | `!(type-cast 1 type1 &self)` | ✅ | ❌ | Not planned.
+52 | `!(match-types Atom Atom "Matched!" "Didn't match")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (match-types $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
+53 | `!(match-types Atom Number "Matched!" "Didn't match")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (match-types $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
+54 | `!(first-from-pair (A B))` | ✅ | ✅ | Works on both
+55 | `!(second-from-pair (A B))` | ❌ | ✅ | Works only in PeTTa
+55 | `!(match-type-or True Number Bool)` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (match-type-or $value $type1 $type2) (match-types $type1 $type2 True $value))`
 
 ### List Manipulation
 
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-61 | `!(foldl-atom (1 2 3 4) 0 $acc $x (+ $acc $x))` |   ✅ | ⚠️ | Fold variants work with functions in PeTTa
-62 | `!(map-atom (1 2 3) $x (+ $x 1))` |✅| ⚠️ | Map variants work with functions in PeTTa
-63 | `!(filter-atom (1 2 3 4 5) $x (> $x 3))` | ✅| ⚠️ | Filter variants work with functions in PeTTa
+56 | `!(foldl-atom (1 2 3 4) 0 $acc $x (+ $acc $x))` |   ✅ | ⚠️ | Fold variants work with functions in PeTTa
+57 | `!(map-atom (1 2 3) $x (+ $x 1))` |✅| ⚠️ | Map variants work with functions in PeTTa
+58 | `!(filter-atom (1 2 3 4 5) $x (> $x 3))` | ✅| ⚠️ | Filter variants work with functions in PeTTa
 
 ### Atomspace Interaction
 
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-64 | `!(add-reduct &self (= (add) (+ 1 3)))` | ✅ | ⚠️ | Add-hoc add-atom variants with specialized evaluation not planned, use `(= (add-reduct $space $f) (let* (($headbody (cdr-atom $f)) ($head (car-atom $headbody)) ($body (cdr-atom $headbody)) ($bodyreduced (eval $body))) (add-atom $space (= $head $bodyreduced))))` if needed, called via `!(add-reduct &self (quote (= (add) (+ 1 3))))`.
-65 | `!(add-atom &self (= (add) (+ 1 3)))` | ✅ | ✅ | Works on both
-66 | `!(get-type 1)` | ✅ | ✅ | Works in both
-67 | `(: a A)` then `!(get-type-space &self a)` | ✅ | ❌ | Not implemented
-68 | `!(get-metatype True)` | ✅ | ✅ | Grounded in MeTTa; `(Grounded)` in PeTTa
-69 | `!(get-metatype (a b))` | ✅ | ✅ | Expression
-70 | `!(new-space)` | ✅ | ✅ | Returns new space ref in MeTTa; PeTTa unevaluated yet new spaces can be manipulated nevertheless.
-71 | `!(bind! state (new-state rest))` | ✅ | ✅ | Works on both
-72 | `!(change-state! state active)` then `!(get-state state)` | ✅ | ✅ | Works on both
-73 | `!(get-atoms &self)` | ✅ | ✅ | Works on both
-74 | `!(match &self (= (add) (+ $x $y)) $x)` | ✅ | ✅ | Works on both
+59 | `!(add-reduct &self (= (add) (+ 1 3)))` | ✅ | ⚠️ | Add-hoc add-atom variants with specialized evaluation not planned, use `(= (add-reduct $space $f) (let* (($headbody (cdr-atom $f)) ($head (car-atom $headbody)) ($body (cdr-atom $headbody)) ($bodyreduced (eval $body))) (add-atom $space (= $head $bodyreduced))))` if needed, called via `!(add-reduct &self (quote (= (add) (+ 1 3))))`.
+60 | `!(add-atom &self (= (add) (+ 1 3)))` | ✅ | ✅ | Works on both
+61 | `!(get-type 1)` | ✅ | ✅ | Works in both
+62 | `(: a A)` then `!(get-type-space &self a)` | ✅ | ❌ | Not implemented
+63 | `!(get-metatype True)` | ✅ | ✅ | Grounded in MeTTa; `(Grounded)` in PeTTa
+64 | `!(get-metatype (a b))` | ✅ | ✅ | Expression
+65 | `!(new-space)` | ✅ | ✅ | Returns new space ref in MeTTa; PeTTa unevaluated yet new spaces can be manipulated nevertheless.
+66 | `!(bind! state (new-state rest))` | ✅ | ✅ | Works on both
+67 | `!(change-state! state active)` then `!(get-state state)` | ✅ | ✅ | Works on both
+68 | `!(get-atoms &self)` | ✅ | ✅ | Works on both
+69 | `!(match &self (= (add) (+ $x $y)) $x)` | ✅ | ✅ | Works on both
 
 ### Quoting
 
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-76 | `!(quote (+ 1 2))` | ✅ | ⚠️ | MeTTa returns `(quote (+ 1 2))`, PeTTa returns `(+ 1 2)` unreduced.
-77 | `!(unquote (quote (+ 1 2)))` | ✅ | ❌ | Not planned.
-77 | `!(eval (quote (+ 1 2)))` | ❌ | ✅ | Works only in PeTTa
-78 | `!(noreduce-eq (+ 1 2) (+ 1 2))` | ✅ | ⚠️ | Ad-hoc equalities not planned, just use `(== (quote (+ 1 2)) (quote (+ 1 2)))`
-79 | `!(noreduce-eq (+ 1 2) 3)` | ✅ | ⚠️ | Ad-hoc equalities not planned, just use `(== (quote (+ 1 2)) (quote 3))`
+70 | `!(quote (+ 1 2))` | ✅ | ⚠️ | MeTTa returns `(quote (+ 1 2))`, PeTTa returns `(+ 1 2)` unreduced.
+71 | `!(unquote (quote (+ 1 2)))` | ✅ | ❌ | Not planned.
+72 | `!(eval (quote (+ 1 2)))` | ❌ | ✅ | Works only in PeTTa
+73 | `!(noreduce-eq (+ 1 2) (+ 1 2))` | ✅ | ⚠️ | Ad-hoc equalities not planned, just use `(== (quote (+ 1 2)) (quote (+ 1 2)))`
+74 | `!(noreduce-eq (+ 1 2) 3)` | ✅ | ⚠️ | Ad-hoc equalities not planned, just use `(== (quote (+ 1 2)) (quote 3))`
 
 ### Set Operations
 
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-80 | `!(unique (superpose (a b c d d)))` | ✅ | ✅ | Works on both
-81 | `!(union (superpose (a b b c)) (superpose (b c c d)))` | ✅ | ✅ | Works on both
-82 | `!(intersection (superpose (a b c c)) (superpose (b c c c d)))` | ✅ | ✅ | Works on both
-83 | `!(subtraction (superpose (a b b c)) (superpose (b c c d)))` | ✅ | ✅ | Works on both
-84 | `!(unique-atom (a b c d d))` | ✅ | ✅ | Works on both
-85 | `!(union-atom (a b b c) (b c c d))` | ✅ | ✅ | Works on both
-86 | `!(intersection-atom (a b c c) (b c c c d))` | ✅ | ✅ | Works on both
-87 | `!(subtraction-atom (a b b c) (b c c d))` | ✅ | ✅ | Works on both
+75 | `!(unique (superpose (a b c d d)))` | ✅ | ✅ | Works on both
+76 | `!(union (superpose (a b b c)) (superpose (b c c d)))` | ✅ | ✅ | Works on both
+77 | `!(intersection (superpose (a b c c)) (superpose (b c c c d)))` | ✅ | ✅ | Works on both
+78 | `!(subtraction (superpose (a b b c)) (superpose (b c c d)))` | ✅ | ✅ | Works on both
+79 | `!(unique-atom (a b c d d))` | ✅ | ✅ | Works on both
+80 | `!(union-atom (a b b c) (b c c d))` | ✅ | ✅ | Works on both
+81 | `!(intersection-atom (a b c c) (b c c c d))` | ✅ | ✅ | Works on both
+82 | `!(subtraction-atom (a b b c) (b c c d))` | ✅ | ✅ | Works on both
