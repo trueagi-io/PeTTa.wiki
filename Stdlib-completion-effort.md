@@ -55,7 +55,7 @@ No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 22 | `!(function (return 5))` | ✅ | ❌ | Not planned.
 23 | `!(eval (double 5))` with `(= (double $x) (+ $x $x))` | ✅ | ✅ | Works in both
-24 | `!(evalc (+ 5 5) &self)` | ✅ | ❌ | Not planned.
+24 | `!(evalc (+ 5 5) &self)` | ✅ | ✅ | Works via `!(import! &self lib_he)`
 25 | `!(chain (+ 2 3) $x (* $x 2))` | ✅ | ✅ | Works in both
 26 | `!(for-each-in-atom (1 3 5 62 2 5) println!)` | ✅ | ✅ | Works via `!(import! &self lib_he)`
 
