@@ -121,8 +121,8 @@ No | Test Case | H-E | PeTTa | Observations
 60 | `!(add-atom &self (= (add) (+ 1 3)))` | ✅ | ✅ | Works on both
 61 | `!(get-type 1)` | ✅ | ✅ | Works in both
 62 | `(: a A)` then `!(get-type-space &self a)` | ✅ | ❌ | Not planned.
-63 | `!(get-metatype True)` | ✅ | ✅ | Grounded in MeTTa; `(Grounded)` in PeTTa
-64 | `!(get-metatype (a b))` | ✅ | ✅ | Expression
+63 | `!(get-metatype True)` | ✅ | ✅ | Works on both
+64 | `!(get-metatype (a b))` | ✅ | ✅ | Works on both
 65 | `!(new-space)` | ✅ | ✅ | Returns new space ref in MeTTa; PeTTa unevaluated yet new spaces can be manipulated nevertheless.
 66 | `!(bind! state (new-state rest))` | ✅ | ✅ | Works on both
 67 | `!(change-state! state active)` then `!(get-state state)` | ✅ | ✅ | Works on both
