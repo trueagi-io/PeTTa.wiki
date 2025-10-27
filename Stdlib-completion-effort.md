@@ -36,6 +36,7 @@ No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 15 | `!(assertEqual (+ 1 2) (- 6 3))` | ✅ | ✅ | Works via `!(import! &self lib_he)`
 16 | `!(assertAlphaEqual (+ $x $y) (+ $a $b))` | ✅ | ⚠️ | Works via `!(import! &self lib_he)` but with quoted inputs.
+16 | `!(assertAlphaEqual (h $x $y) (h $a $b))` | ✅ | ✅ | Works via `!(import! &self lib_he)`
 17 | `!(assertEqualToResult (+ 1 2) 3)` | ✅ | ❌ | MeTTa implementation anyone?
 18 | `!(assertAlphaEqualToResult (adder) ($y))` with `(= (adder) $x)` | ✅ | ❌ | MeTTa implementation anyone?
 
