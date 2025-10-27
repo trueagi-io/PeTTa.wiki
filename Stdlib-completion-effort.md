@@ -95,8 +95,8 @@ No | Test Case | MeTTa | PeTTa | Observations
 
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-48 | `!(is-function (-> Atom Atom))` | ✅ | ✅ | Works on both
-49 | `!(is-function Atom)` | ✅ | ✅ | Works on both
+48 | `!(is-function (-> Atom Atom))` | ✅ | ✅ | Works via `!(import! &self lib_he)`
+49 | `!(is-function Atom)` | ✅ | ✅ | Works via `!(import! &self lib_he)`
 50 | `!(type-cast A type1 &self)` with `(: type1 Type)` | ✅ | ❌ | Not planned.
 51 | `!(type-cast 1 type1 &self)` | ✅ | ❌ | Not planned.
 52 | `!(match-types Atom Atom "Matched!" "Didn't match")` | ✅ | ✅ | Works via `!(import! &self lib_he)`
