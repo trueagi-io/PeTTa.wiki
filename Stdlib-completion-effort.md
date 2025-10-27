@@ -6,7 +6,7 @@ There will be fast iteration in the coming days to complete and correct Stdlib.
 
 No |              Test Case               |  H-E  | PeTTa |  Observations   
 ---|--------------------------------------|---------|-------|----
-1  | `!(bind! A B)`                       | ✅      | ⚠️    | For space and states but not general atom binding.
+1  | `!(bind! A B)`                       | ✅      | ⚠️    | For space and states but not general atom binding
 2  | `!(union-atom (1 2) (3 4))`          | ✅      | ✅    | Works on both
 3  | `!(cons-atom 0 (1 2 3))`             | ✅      | ✅    | Works on both
 4  | `!(intersection-atom (1 2) (3 4))`   | ✅      | ✅    | Works on both
