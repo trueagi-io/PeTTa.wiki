@@ -109,9 +109,9 @@ No | Test Case | H-E | PeTTa | Observations
 
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-56 | `!(foldl-atom (1 2 3 4) 0 $acc $x (+ $acc $x))` |   ✅ | ⚠️ | Fold variants work with functions in PeTTa
-57 | `!(map-atom (1 2 3) $x (+ $x 1))` |✅| ⚠️ | Map variants work with functions in PeTTa
-58 | `!(filter-atom (1 2 3 4 5) $x (> $x 3))` | ✅| ⚠️ | Filter variants work with functions in PeTTa
+56 | `!(foldl-atom (1 2 3 4) 0 $acc $x (+ $acc $x))` | ✅ | ✅ | Works on both
+57 | `!(map-atom (1 2 3) $x (+ $x 1))` |✅| ✅ | Works on both
+58 | `!(filter-atom (1 2 3 4 5) $x (> $x 3))` | ✅| ✅ | Works on both
 
 ### Atomspace Interaction
 
