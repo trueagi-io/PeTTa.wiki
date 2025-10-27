@@ -89,8 +89,8 @@ No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 52 | `!(is-function (-> Atom Atom))` | ✅ | ✅ | Works on both
 53 | `!(is-function Atom)` | ✅ | ✅ | Works on both
-54 | `!(type-cast A type1 &self)` with `(: type1 Type)` | ✅ | ❌ | Not implemented
-55 | `!(type-cast 1 type1 &self)` | ✅ | ❌ | Not implemented
+54 | `!(type-cast A type1 &self)` with `(: type1 Type)` | ✅ | ❌ | Not planned
+55 | `!(type-cast 1 type1 &self)` | ✅ | ❌ | Not planned
 56 | `!(match-types Atom Atom "Matched!" "Didn't match")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (match-types $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
 57 | `!(match-types Atom Number "Matched!" "Didn't match")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (match-types $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
 58 | `!(first-from-pair (A B))` | ✅ | ✅ | Works on both
