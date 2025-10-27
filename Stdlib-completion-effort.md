@@ -28,7 +28,7 @@ No | Test Case | H-E | PeTTa | Observations
 11 | `!(id 5)` | ✅ | ✅ | Works on both
 12 | `!(=alpha (Father $X) (Father $Y))` | ✅ | ✅ | Works on both
 13 | `!(=alpha (Father $X) (Son $X))` | ✅ | ✅ | Works on both
-14 | `!(if-equal 1 1 "Equal" "Not Equal")` | ✅ | ⚠️ | Works via `!(import! &self lib_he)`
+14 | `!(if-equal 1 1 "Equal" "Not Equal")` | ✅ | ✅ | Works via `!(import! &self lib_he)`
 
 ### Assertions
 
