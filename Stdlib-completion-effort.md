@@ -116,7 +116,7 @@ No | Test Case | H-E | PeTTa | Observations
 68 | `!(get-metatype True)` | ✅ | ✅ | Grounded in MeTTa; `(Grounded)` in PeTTa
 69 | `!(get-metatype (a b))` | ✅ | ✅ | Expression
 70 | `!(if-equal 1 1 "Equal" "Not Equal")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (if-equal $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
-71 | `!(new-space)` | ✅ | ⚠️ | Returns new space ref in MeTTa; PeTTa unevaluated yet new spaces can be manipulated nevertheless
+71 | `!(new-space)` | ✅ | ✅ | Returns new space ref in MeTTa; PeTTa unevaluated yet new spaces can be manipulated nevertheless.
 72 | `!(bind! state (new-state rest))` | ✅ | ✅ | Works on both
 73 | `!(change-state! state active)` then `!(get-state state)` | ✅ | ✅ | Works on both
 74 | `!(get-atoms &self)` | ✅ | ✅ | Works on both
