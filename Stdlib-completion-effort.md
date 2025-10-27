@@ -109,7 +109,7 @@ No | Test Case | H-E | PeTTa | Observations
 
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-64 | `!(add-reduct &self (= (add) (+ 1 3)))` | ✅ | ❌ | Not implemented
+64 | `!(add-reduct &self (= (add) (+ 1 3)))` | ✅ | ⚠️ | Add-hoc add-atom variants with specialized evaluation not planned, use `(= (add-reduct $space $f) (let* (($headbody (cdr-atom $f)) ($head (car-atom $headbody)) ($body (cdr-atom $headbody)) ($bodyreduced (eval $body))) (add-atom $space (= $head $bodyreduced))))` if needed, called via `!(add-reduct &self (quote (= (add) (+ 1 3))))`.
 65 | `!(add-atom &self (= (add) (+ 1 3)))` | ✅ | ✅ | Works on both
 66 | `!(get-type 1)` | ✅ | ✅ | Works in both
 67 | `(: a A)` then `!(get-type-space &self a)` | ✅ | ❌ | Not implemented
