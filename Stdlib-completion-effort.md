@@ -28,10 +28,11 @@ No | Test Case | H-E | PeTTa | Observations
 12 | `!(id 5)` | ✅ | ✅ | Works on both
 13 | `!(=alpha (Father $X) (Father $Y))` | ✅ | ✅ | Works on both
 14 | `!(=alpha (Father $X) (Son $X))` | ✅ | ✅ | Works on both
-15 | `!(assertEqual (+ 1 2) (- 6 3))` | ✅ | ⚠️ | Ad-hoc assert-variants with specialized conditions not planned, use `(= (assertEqual $A $B) (assert (== $A $B)))` if needed.
-16 | `!(assertAlphaEqual (+ $x $y) (+ $a $b))` | ✅ | ⚠️ | Ad-hoc assert-variants with specialized conditions not planned, use `(= (assertAlphaEqual $A $B) (assert (=alpha $A $B)))` if needed.
-17 | `!(assertEqualToResult (+ 1 2) 3)` | ✅ | ❌ | Ad-hoc assert-variants with specialized conditions not planned, MeTTa implementation anyone?
-18 | `!(assertAlphaEqualToResult (adder) ($y))` with `(= (adder) $x)` | ✅ | ❌ | Ad-hoc assert-variants with specialized conditions not planned, MeTTa implementation anyone?
+15 | `!(if-equal 1 1 "Equal" "Not Equal")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (if-equal $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
+16 | `!(assertEqual (+ 1 2) (- 6 3))` | ✅ | ⚠️ | Ad-hoc assert-variants with specialized conditions not planned, use `(= (assertEqual $A $B) (assert (== $A $B)))` if needed.
+17 | `!(assertAlphaEqual (+ $x $y) (+ $a $b))` | ✅ | ⚠️ | Ad-hoc assert-variants with specialized conditions not planned, use `(= (assertAlphaEqual $A $B) (assert (=alpha $A $B)))` if needed.
+18 | `!(assertEqualToResult (+ 1 2) 3)` | ✅ | ❌ | Ad-hoc assert-variants with specialized conditions not planned, MeTTa implementation anyone?
+19 | `!(assertAlphaEqualToResult (adder) ($y))` with `(= (adder) $x)` | ✅ | ❌ | Ad-hoc assert-variants with specialized conditions not planned, MeTTa implementation anyone?
 
 ### Error Handling
 
@@ -115,12 +116,11 @@ No | Test Case | H-E | PeTTa | Observations
 67 | `(: a A)` then `!(get-type-space &self a)` | ✅ | ❌ | Not implemented
 68 | `!(get-metatype True)` | ✅ | ✅ | Grounded in MeTTa; `(Grounded)` in PeTTa
 69 | `!(get-metatype (a b))` | ✅ | ✅ | Expression
-70 | `!(if-equal 1 1 "Equal" "Not Equal")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (if-equal $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
-71 | `!(new-space)` | ✅ | ✅ | Returns new space ref in MeTTa; PeTTa unevaluated yet new spaces can be manipulated nevertheless.
-72 | `!(bind! state (new-state rest))` | ✅ | ✅ | Works on both
-73 | `!(change-state! state active)` then `!(get-state state)` | ✅ | ✅ | Works on both
-74 | `!(get-atoms &self)` | ✅ | ✅ | Works on both
-75 | `!(match &self (= (add) (+ $x $y)) $x)` | ✅ | ✅ | Works on both
+70 | `!(new-space)` | ✅ | ✅ | Returns new space ref in MeTTa; PeTTa unevaluated yet new spaces can be manipulated nevertheless.
+71 | `!(bind! state (new-state rest))` | ✅ | ✅ | Works on both
+72 | `!(change-state! state active)` then `!(get-state state)` | ✅ | ✅ | Works on both
+73 | `!(get-atoms &self)` | ✅ | ✅ | Works on both
+74 | `!(match &self (= (add) (+ $x $y)) $x)` | ✅ | ✅ | Works on both
 
 ### Quoting
 
