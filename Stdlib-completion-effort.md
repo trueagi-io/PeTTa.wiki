@@ -28,16 +28,16 @@ No | Test Case | H-E | PeTTa | Observations
 11 | `!(id 5)` | ✅ | ✅ | Works on both
 12 | `!(=alpha (Father $X) (Father $Y))` | ✅ | ✅ | Works on both
 13 | `!(=alpha (Father $X) (Son $X))` | ✅ | ✅ | Works on both
-14 | `!(if-equal 1 1 "Equal" "Not Equal")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (if-equal $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
+14 | `!(if-equal 1 1 "Equal" "Not Equal")` | ✅ | ⚠️ | Works via `!(import! &self lib_he)`
 
 ### Assertions
 
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-15 | `!(assertEqual (+ 1 2) (- 6 3))` | ✅ | ⚠️ | Ad-hoc assert-variants with specialized conditions not planned, use `(= (assertEqual $A $B) (assert (== $A $B)))` if needed.
-16 | `!(assertAlphaEqual (+ $x $y) (+ $a $b))` | ✅ | ⚠️ | Ad-hoc assert-variants with specialized conditions not planned, use `(= (assertAlphaEqual $A $B) (assert (=alpha $A $B)))` if needed.
-17 | `!(assertEqualToResult (+ 1 2) 3)` | ✅ | ❌ | Ad-hoc assert-variants with specialized conditions not planned, MeTTa implementation anyone?
-18 | `!(assertAlphaEqualToResult (adder) ($y))` with `(= (adder) $x)` | ✅ | ❌ | Ad-hoc assert-variants with specialized conditions not planned, MeTTa implementation anyone?
+15 | `!(assertEqual (+ 1 2) (- 6 3))` | ✅ | ✅ | Works via `!(import! &self lib_he)`
+16 | `!(assertAlphaEqual (+ $x $y) (+ $a $b))` | ✅ | ⚠️ | Works via `!(import! &self lib_he)` but with quoted inputs.
+17 | `!(assertEqualToResult (+ 1 2) 3)` | ✅ | ❌ | MeTTa implementation anyone?
+18 | `!(assertAlphaEqualToResult (adder) ($y))` with `(= (adder) $x)` | ✅ | ❌ | MeTTa implementation anyone?
 
 
 ### Error Handling
@@ -45,8 +45,8 @@ No | Test Case | H-E | PeTTa | Observations
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
 19 | `!(Error (add "a" 2) BadType)` | ✅ | ✅ | Works in both, but for an expression to return an error instead of returning (empty) it must use catch, e.g. `(catch (+ a 2))`.
-20 | `!(if-error (Error 5 BadType) "Error!" "No error")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (if-error $X $A $B) (if (== (car-atom $X) Error) $A $B))` if needed.
-21 | `!(return-on-error (Error 5 BadType) 6)` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (return-on-error $result $B) (if-error $result $result $B))` if needed.
+20 | `!(if-error (Error 5 BadType) "Error!" "No error")` | ✅ | ✅ | Works via `!(import! &self lib_he)`
+21 | `!(return-on-error (Error 5 BadType) 6)` | ✅ | ✅ | Works via `!(import! &self lib_he)`
 
 ### Evaluation Control
 
@@ -56,7 +56,7 @@ No | Test Case | H-E | PeTTa | Observations
 23 | `!(eval (double 5))` with `(= (double $x) (+ $x $x))` | ✅ | ✅ | Works in both
 24 | `!(evalc (+ 5 5) &self)` | ✅ | ❌ | Not planned.
 25 | `!(chain (+ 2 3) $x (* $x 2))` | ✅ | ✅ | Works in both
-26 | `!(for-each-in-atom (1 3 5 62 2 5) println!)` | ✅ | ⚠️ | Ad-hoc map variants not planned, use `(= (for-each-in-atom $L $f) (map-flat $L $f))` if needed.
+26 | `!(for-each-in-atom (1 3 5 62 2 5) println!)` | ✅ | ⚠️ | Works via `!(import! &self lib_he)`
 
 ### Mathematical Operations
 
@@ -98,11 +98,11 @@ No | Test Case | H-E | PeTTa | Observations
 49 | `!(is-function Atom)` | ✅ | ✅ | Works on both
 50 | `!(type-cast A type1 &self)` with `(: type1 Type)` | ✅ | ❌ | Not planned.
 51 | `!(type-cast 1 type1 &self)` | ✅ | ❌ | Not planned.
-52 | `!(match-types Atom Atom "Matched!" "Didn't match")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (match-types $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
-53 | `!(match-types Atom Number "Matched!" "Didn't match")` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (match-types $A $B $Then $Else) (if (== $A $B) $Then $Else))` if needed.
+52 | `!(match-types Atom Atom "Matched!" "Didn't match")` | ✅ | ✅ | Works via `!(import! &self lib_he)`
+53 | `!(match-types Atom Number "Matched!" "Didn't match")` | ✅ | ✅ | Works via `!(import! &self lib_he)`
 54 | `!(first-from-pair (A B))` | ✅ | ✅ | Works on both
 55 | `!(second-from-pair (A B))` | ❌ | ✅ | Works only in PeTTa
-55 | `!(match-type-or True Number Bool)` | ✅ | ⚠️ | Ad-hoc if-variants with specialized conditions not planned, use `(= (match-type-or $value $type1 $type2) (match-types $type1 $type2 True $value))`
+55 | `!(match-type-or True Number Bool)` | ✅ | ✅ | Works via `!(import! &self lib_he)`
 
 ### List Manipulation
 
@@ -116,10 +116,10 @@ No | Test Case | H-E | PeTTa | Observations
 
 No | Test Case | H-E | PeTTa | Observations
 ---|-----------|-------|-------|-------------
-59 | `!(add-reduct &self (= (add) (+ 1 3)))` | ✅ | ⚠️ | Add-hoc add-atom variants with specialized evaluation not planned, use `(= (add-reduct $space $f) (let* (($headbody (cdr-atom $f)) ($head (car-atom $headbody)) ($body (cdr-atom $headbody)) ($bodyreduced (eval $body))) (add-atom $space (= $head $bodyreduced))))` if needed, called via `!(add-reduct &self (quote (= (add) (+ 1 3))))`.
+59 | `!(add-reduct &self (= (add) (+ 1 3)))` | ✅ | ⚠️ | Works via `!(import! &self lib_he)` but with quoted inputs.
 60 | `!(add-atom &self (= (add) (+ 1 3)))` | ✅ | ✅ | Works on both
 61 | `!(get-type 1)` | ✅ | ✅ | Works in both
-62 | `(: a A)` then `!(get-type-space &self a)` | ✅ | ❌ | Not implemented
+62 | `(: a A)` then `!(get-type-space &self a)` | ✅ | ❌ | Not planned.
 63 | `!(get-metatype True)` | ✅ | ✅ | Grounded in MeTTa; `(Grounded)` in PeTTa
 64 | `!(get-metatype (a b))` | ✅ | ✅ | Expression
 65 | `!(new-space)` | ✅ | ✅ | Returns new space ref in MeTTa; PeTTa unevaluated yet new spaces can be manipulated nevertheless.
