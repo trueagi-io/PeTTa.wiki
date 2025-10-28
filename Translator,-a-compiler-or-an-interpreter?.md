@@ -7,7 +7,7 @@ Depends, act as compiler:
 ;Compile function on file load:
 !(add-atom &self (= (f) 42))
 
-;Compile function only when compilemyfunc gets called:
+;Compile function when compilemyfunc gets called:
 (= (compilemyfunc)
    (add-atom &self (= (f) 42)))
 ```
