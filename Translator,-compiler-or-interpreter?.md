@@ -1,7 +1,7 @@
 Depends, act as compiler:
 
 ```
-;Compiled function on file load:
+;Compile function on file load:
 (= (f) 42)
 
 ;Compile function on file load:
