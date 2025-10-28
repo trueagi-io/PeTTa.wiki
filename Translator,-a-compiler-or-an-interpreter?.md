@@ -25,4 +25,4 @@ Act as interpreter:
 !(myinterpreter (if (== 1 2) 42 43))
 ```
 
-Same translation pipeline translating from MeTTa to Prolog goals, but eval calls the resulting goals directly while add-atom of a function adds the function as translated clause which triggers compilation to bytecode.
+Same translation pipeline translating from MeTTa to Prolog, but eval calls the resulting goals directly while add-atom of a function asserts the translated clause which triggers compilation to bytecode.
