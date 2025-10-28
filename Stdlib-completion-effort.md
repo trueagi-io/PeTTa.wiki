@@ -15,7 +15,8 @@ No |              Test Case               |  H-E  | PeTTa |  Observations
 7  | `!(superpose (1 2 3))`               | ✅      | ✅    | Works on both
 8  | `!(collapse (superpose(1 2 3)))`     | ✅      | ✅    | Works on both
 9  | `!(index-atom (1 2 3) 1)`            | ✅      | ✅    | Works on both
-9  | `!(sort-atom (3 1 4 2 3))`            | ❌      | ✅    | Works only on PeTTa
+10  | `!(size-atom (1 2 3) 1)`           | ✅      | ✅    | Works on both
+11  | `!(sort-atom (3 1 4 2 3))`          | ❌      | ✅    | Works only on PeTTa
 
 ## Extended built-ins coverage
 
