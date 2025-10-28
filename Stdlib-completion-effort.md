@@ -114,6 +114,9 @@ No | Test Case | H-E | PeTTa | Observations
 56 | `!(foldl-atom (1 2 3 4) 0 $acc $x (+ $acc $x))` | ✅ | ✅ | Works on both
 57 | `!(map-atom (1 2 3) $x (+ $x 1))` |✅| ✅ | Works on both
 58 | `!(filter-atom (1 2 3 4 5) $x (> $x 3))` | ✅| ✅ | Works on both
+59 | `!(foldl-atom (1 2 3 4) 0 foldfunc)` | ❌ | ✅ | Works only on PeTTa
+60 | `!(map-atom (1 2 3) mapfunc)` | ❌ | ✅ | Works only on PeTTa
+61 | `!(filter-atom (1 2 3 4 5) filterfunc)` | ❌ | ✅ | Works only on PeTTa
 
 ### Atomspace Interaction
 
