@@ -15,7 +15,7 @@ Depends, act as compiler:
 Act as interpreter:
 
 ```
-;Translates MeTTa code to Prolog goals, executing them directly (no clause assertion w. bytecode compilation)
+;MeTTa code to Prolog goals, executing them directly (no clause assertion w. bytecode compilation)
 (: myinterpreter (-> Expression %Undefined%))
 (= (myinterpreter $code)
    (let $temp (println! ("Runtime-interpreting code" $code))
