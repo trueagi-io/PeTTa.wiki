@@ -25,4 +25,4 @@ Act as interpreter:
 !(myinterpreter (if (== 1 2) 42 43))
 ```
 
-Same translation pipeline ( https://github.com/patham9/PeTTa/blob/main/src/translator.pl ) translating from MeTTa to Prolog, but eval calls the resulting Prolog goals directly (technically still compilation to Prolog, there is no classical AST-walking eval loop of a traditional interpreter) while add-atom of a function asserts the translated clause which triggers clause indexing and compilation to bytecode.
+Same translation pipeline ( https://github.com/patham9/PeTTa/blob/main/src/translator.pl ) translating from MeTTa to Prolog, but eval calls the resulting Prolog goals directly (technically compilation to Prolog still, there is no classical AST-walking eval loop of a traditional interpreter) while add-atom of a function asserts the translated clause which triggers clause indexing and compilation to bytecode.
