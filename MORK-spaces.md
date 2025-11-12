@@ -60,7 +60,7 @@ runner.process_metta_string("""
 
 print(runner.process_metta_string("!(match &mork (enemy sam $x) $x)"))
 ```
-Start with
+Run example from ./PeTTa/python/ folder with:
 ```
 LD_PRELOAD=../mork_ffi/target/release/libmork_ffi.so python3 myexample.py
 ```
