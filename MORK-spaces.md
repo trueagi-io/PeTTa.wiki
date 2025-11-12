@@ -38,3 +38,29 @@ Now one can try an example with MORK spaces via:
 !(match &mork (enemy sam $x) $x)
 ;tim
 ```
+
+**From Python**
+
+./PeTTa/python/myexample.py:
+```
+from petta import PeTTa
+
+runner = PeTTa()
+runner.process_metta_string("""
+!(add-atom &mork (friend sam tim))
+
+!(add-atom &mork (exec 0 (, (friend sam $x))
+                         (O (- (friend sam $x))
+                            (+ (enemy sam $x)))))
+
+!(call (mm2-exec &mork 1))
+
+!(match &mork (enemy sam $x) $x)
+""")
+
+print(runner.process_metta_string("!(match &mork (enemy sam $x) $x)"))
+```
+Start with
+```
+LD_PRELOAD=../mork_ffi/target/release/libmork_ffi.so python3 myexample.py
+```
