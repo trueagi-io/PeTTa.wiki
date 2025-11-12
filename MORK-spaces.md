@@ -26,15 +26,15 @@ Now one can try an example with MORK spaces via:
 ;Adding to MORK space that sam is friend of tim:
 !(add-atom &mork (friend sam tim))
 
-;Adding MM2 code to MORK space to transform friend to freund relations:
+;Adding MM2 code to MORK space to transform friend to enemy relations:
 !(add-atom &mork (exec 0 (, (friend sam $x))
                          (O (- (friend sam $x))
-                            (+ (freund sam $x)))))
+                            (+ (enemy sam $x)))))
 
 ;Execute one MM2 exec step:
 !(mm2-exec &mork 1)
 
 ;Query who sam is freund with:
-!(match &mork (freund sam $x) $x)
+!(match &mork (enemy sam $x) $x)
 ;tim
 ```
