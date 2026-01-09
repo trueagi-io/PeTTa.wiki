@@ -1,4 +1,4 @@
-It needs this .js file:
+It needs this .js file, invoke from a HTML file:
 
 https://wasm.swi-prolog.org/wasm/swipl-bundle.js
 
