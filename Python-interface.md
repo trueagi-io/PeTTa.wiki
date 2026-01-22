@@ -11,3 +11,5 @@ print(loads(wu))
 #Output:
 #[Symbol('hello'), 'world', 1.0, 1]
 ```
+
+We used sexpdata here to parse the returned S-expression string to Python datastructure (obtained via `pip install sexpdata`)
