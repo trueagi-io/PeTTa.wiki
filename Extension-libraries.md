@@ -1,9 +1,17 @@
+# Extension libraries
+
 This is a growing set of libraries one can import via `git-import!`:
 
 **lib_snapshot:** This library snapshots intermediate program states to disk for later resume with a new swipl process instance: [snapshot-example](https://github.com/patham9/petta_lib_snapshot/blob/main/snapshot_example.metta)
 
-**lib_localvlm:** A library for LLM/VLM interaction with self-hosted models and embedding vector calculation, compatible with the scalable storage&retrieval via FAISS (Runnable after FAISS install):
+**lib_localvlm:** A library for LLM/VLM interaction with self-hosted models and embedding vector calculation, compatible with the scalable storage&retrieval via FAISS:
 [localvlm_example.metta](https://github.com/patham9/petta_lib_localvlm/blob/main/localvlm_example.metta)
 
 **lib_vibespace:** A library allowing a LLM to see the atom space content and have MeTTa code specified as natural language prompts which are executed at program execution time:
 [vibespace_example.metta](https://github.com/patham9/petta_lib_vibespace/blob/main/vibespace_example.metta)
+
+# Space extensions
+
+If you need atom spaces with different algorithmic properties:
+
+[MORK spaces](https://github.com/trueagi-io/PeTTa/wiki/MORK-spaces) [FAISS spaces](https://github.com/trueagi-io/PeTTa/wiki/FAISS-spaces)
