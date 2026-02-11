@@ -14,4 +14,6 @@ This is a growing set of libraries one can import via `git-import!`:
 
 If you need atom spaces with different algorithmic properties:
 
-[MORK spaces](https://github.com/trueagi-io/PeTTa/wiki/MORK-spaces) [FAISS spaces](https://github.com/trueagi-io/PeTTa/wiki/FAISS-spaces)
+**faiss_ffi:** Atom-tagged vector spaces: [FAISS spaces](https://github.com/trueagi-io/PeTTa/wiki/FAISS-spaces)
+
+**mork_ffi:** Pathmap-based atom spaces: [MORK spaces](https://github.com/trueagi-io/PeTTa/wiki/MORK-spaces)
