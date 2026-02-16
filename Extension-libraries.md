@@ -10,6 +10,8 @@ This is a growing set of libraries one can import via `git-import!`:
 **lib_vibespace:** A library allowing a LLM to see the atom space content and have MeTTa code specified as natural language prompts which are executed at program execution time:
 [vibespace_example.metta](https://github.com/patham9/petta_lib_vibespace/blob/main/vibespace_example.metta)
 
+- [petta_lib_logger](https://github.com/ngeiswei/petta_lib_logger): A logger library for PeTTa to log timestamped messages into a file at various log levels.: [logger_example.metta](https://github.com/ngeiswei/petta_lib_logger/blob/main/logger_example.metta)
+
 # Space extensions
 
 If you need atom spaces with different algorithmic properties:
