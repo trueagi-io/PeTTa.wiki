@@ -6,7 +6,7 @@ This is a growing set of libraries one can import via `git-import!`:
 
 - [lib_localvlm](https://github.com/patham9/petta_lib_localvlm): library for LLM/VLM interaction with self-hosted models and embedding vector calculation, compatible with the scalable storage&retrieval via FAISS.  See [localvlm_example.metta](https://github.com/patham9/petta_lib_localvlm/blob/main/localvlm_example.metta) for usage examples.
 
-- [lib_vibespace]([vibespace_example.metta](https://github.com/patham9/petta_lib_vibespace): library allowing a LLM to see the atom space content and have MeTTa code specified as natural language prompts which are executed at program execution time.  See [vibespace_example.metta](https://github.com/patham9/petta_lib_vibespace/blob/main/vibespace_example.metta) for usage examples.
+- [lib_vibespace](https://github.com/patham9/petta_lib_vibespace): library allowing a LLM to see the atom space content and have MeTTa code specified as natural language prompts which are executed at program execution time.  See [vibespace_example.metta](https://github.com/patham9/petta_lib_vibespace/blob/main/vibespace_example.metta) for usage examples.
 
 - [petta_lib_logger](https://github.com/ngeiswei/petta_lib_logger): logger library for PeTTa to log timestamped messages into a file at various log levels.  See [logger_example.metta](https://github.com/ngeiswei/petta_lib_logger/blob/main/logger_example.metta) for usage examples.
 
