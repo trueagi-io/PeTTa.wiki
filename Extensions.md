@@ -1,4 +1,4 @@
-# Extension libraries
+# Extensions libraries
 
 This is a growing set of libraries one can import via `git-import!`:
 
