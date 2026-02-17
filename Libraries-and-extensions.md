@@ -10,10 +10,6 @@ This is a growing set of libraries one can import via `git-import!`:
 
 - [petta_lib_logger](https://github.com/ngeiswei/petta_lib_logger): logger library for PeTTa to log timestamped messages into a file at various log levels. See [logger_example.metta](https://github.com/ngeiswei/petta_lib_logger/blob/main/logger_example.metta) for usage examples.
 
-## Hyperon AI components
-
-- [PLN](https://github.com/trueagi-io/PLN): Modern PLN implementation running on PeTTa. See [Smokes.metta](https://github.com/trueagi-io/PLN/blob/main/examples/Smokes.metta) for usage examples.
-
 ## Space extensions
 
 If you need atom spaces with different algorithmic properties:
@@ -36,11 +32,15 @@ If you need atom spaces with different algorithmic properties:
 
 - **lib_he.metta:** Compatibility layer for Hyperon-Experimental code
 
-- `lib_llm.metta`: OpenAI API for programmatic GPT usage in MeTTa.
+- **lib_llm.metta**: OpenAI API for programmatic GPT usage in MeTTa.
 
-- `lib_nars.metta`: Basic NARS implementation. (to be moved from core to a separate repository like PLN)
+## AI libraries
 
-- `lib_pln.metta`: Deprecated, use version from repository above.
+- [**lib_pln**](https://github.com/trueagi-io/PLN): Modern PLN implementation running on PeTTa. See [Smokes.metta](https://github.com/trueagi-io/PLN/blob/main/examples/Smokes.metta) for usage examples.
+
+- **lib_nars.metta**: Basic NARS implementation.
+
+- **lib_pln.metta**: Deprecated, use version from repository above.
 
 ## Personalized libraries
 
