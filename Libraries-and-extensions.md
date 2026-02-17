@@ -2,7 +2,7 @@
 
 - [**lib_pln**](https://github.com/trueagi-io/PLN): PLN implementation running on PeTTa. See [Smokes.metta](https://github.com/trueagi-io/PLN/blob/main/examples/Smokes.metta) for usage examples.
 
-- **lib_nars.metta**: Basic NARS implementation.
+- **lib_nars.metta**: Basic NAL1-6 NARS implementation.
 
 - **lib_pln.metta**: Deprecated, use version from repository above.
 
