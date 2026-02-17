@@ -1,6 +1,6 @@
 ## AI libraries
 
-- [**lib_pln**](https://github.com/trueagi-io/PLN): Modern PLN implementation running on PeTTa. See [Smokes.metta](https://github.com/trueagi-io/PLN/blob/main/examples/Smokes.metta) for usage examples.
+- [**lib_pln**](https://github.com/trueagi-io/PLN): PLN implementation running on PeTTa. See [Smokes.metta](https://github.com/trueagi-io/PLN/blob/main/examples/Smokes.metta) for usage examples.
 
 - **lib_nars.metta**: Basic NARS implementation.
 
