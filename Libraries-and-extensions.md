@@ -37,3 +37,9 @@ If you need atom spaces with different algorithmic properties:
 - **lib_he.metta:** Compatibility layer for Hyperon-Experimental code
 
 - **additional libraries:** Special-purpose libraries for AI features and customization
+
+## Personalized libraries
+
+- **lib_patrick.metta:** General function composition, as-pattern, and loops constructs.
+
+- **lib_roman.metta:**: Rich Higher-Order Function library.
