@@ -18,7 +18,7 @@ This is a growing set of libraries one can import via `git-import!`:
 
 - [petta_lib_logger](https://github.com/ngeiswei/petta_lib_logger): logger library for PeTTa to log timestamped messages into a file at various log levels. See [logger_example.metta](https://github.com/ngeiswei/petta_lib_logger/blob/main/logger_example.metta) for usage examples.
 
-## Space extensions
+## Atom Space extensions
 
 If you need atom spaces with different algorithmic properties:
 
