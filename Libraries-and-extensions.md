@@ -2,9 +2,9 @@
 
 - [**lib_pln**](https://github.com/trueagi-io/PLN): PLN implementation running on PeTTa. See [Smokes.metta](https://github.com/trueagi-io/PLN/blob/main/examples/Smokes.metta) for usage examples.
 
-- **lib_nars.metta**: Basic NAL1-6 NARS implementation.
+- **lib_nars**: Basic NAL1-6 NARS implementation.
 
-- **lib_llm.metta**: OpenAI API for programmatic GPT usage in MeTTa.
+- **lib_llm**: OpenAI API for programmatic GPT usage in MeTTa.
 
 ## Extensions libraries
 
@@ -28,20 +28,20 @@ If you need atom spaces with different algorithmic properties:
 
 ## Core libraries
 
-- **lib_builtin_types.metta:** Type information for all core functions
+- **lib_builtin_types:** Type information for all core functions
 
-- **lib_datastructures.metta:** Commonly used data structures
+- **lib_datastructures:** Commonly used data structures
 
-- **lib_import.metta:** Scalable import mechanisms and package management
+- **lib_import:** Scalable import mechanisms and package management
 
-- **lib_spaces.metta:** Convenience functions for Atom Space interaction
+- **lib_spaces:** Convenience functions for Atom Space interaction
 
-- **lib_combinatorics.metta:** Combinatorial constructs and generators
+- **lib_combinatorics:** Combinatorial constructs and generators
 
-- **lib_he.metta:** Compatibility layer for Hyperon-Experimental code
+- **lib_he:** Compatibility layer for Hyperon-Experimental code
 
 ## Personalized libraries
 
-- **lib_patrick.metta:** General function composition, as-pattern, and loops constructs.
+- **lib_patrick:** General function composition, as-pattern, and loops constructs.
 
-- **lib_roman.metta:**: Rich Higher-Order Function library.
+- **lib_roman:**: Rich Higher-Order Function library.
