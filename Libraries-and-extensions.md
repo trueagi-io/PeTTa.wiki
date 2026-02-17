@@ -14,6 +14,11 @@ This is a growing set of libraries one can import via `git-import!`:
 
 - [PLN](https://github.com/trueagi-io/PLN): Modern PLN implementation running on PeTTa. See [Smokes.metta](https://github.com/trueagi-io/PLN/blob/main/examples/Smokes.metta) for usage examples.
 
+- `lib_nars.metta`: Basic NARS implementation. (to be moved to separate repository as PLN)
+
+- `lib_llm.metta`: OpenAI API for programmatic GPT usage in MeTTa.
+
+
 ## Space extensions
 
 If you need atom spaces with different algorithmic properties:
