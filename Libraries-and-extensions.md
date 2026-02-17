@@ -6,6 +6,8 @@
 
 - **lib_pln.metta**: Deprecated, use version from repository above.
 
+- **lib_llm.metta**: OpenAI API for programmatic GPT usage in MeTTa.
+
 ## Extensions libraries
 
 This is a growing set of libraries one can import via `git-import!`:
@@ -39,8 +41,6 @@ If you need atom spaces with different algorithmic properties:
 - **lib_combinatorics.metta:** Combinatorial constructs and generators
 
 - **lib_he.metta:** Compatibility layer for Hyperon-Experimental code
-
-- **lib_llm.metta**: OpenAI API for programmatic GPT usage in MeTTa.
 
 ## Personalized libraries
 
