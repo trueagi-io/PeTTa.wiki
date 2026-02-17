@@ -4,8 +4,6 @@
 
 - **lib_nars.metta**: Basic NAL1-6 NARS implementation.
 
-- **lib_pln.metta**: Deprecated, use version from repository above.
-
 - **lib_llm.metta**: OpenAI API for programmatic GPT usage in MeTTa.
 
 ## Extensions libraries
