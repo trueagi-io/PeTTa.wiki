@@ -10,7 +10,7 @@ This is a growing set of libraries one can import via `git-import!`:
 
 - [petta_lib_logger](https://github.com/ngeiswei/petta_lib_logger): logger library for PeTTa to log timestamped messages into a file at various log levels. See [logger_example.metta](https://github.com/ngeiswei/petta_lib_logger/blob/main/logger_example.metta) for usage examples.
 
-## Hyperon components
+## Hyperon AI components
 
 - [PLN](https://github.com/trueagi-io/PLN): Modern PLN implementation running on PeTTa. See [Smokes.metta](https://github.com/trueagi-io/PLN/blob/main/examples/Smokes.metta) for usage examples.
 
