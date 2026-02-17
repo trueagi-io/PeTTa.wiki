@@ -18,6 +18,8 @@ This is a growing set of libraries one can import via `git-import!`:
 
 - [petta_lib_logger](https://github.com/ngeiswei/petta_lib_logger): logger library for PeTTa to log timestamped messages into a file at various log levels. See [logger_example.metta](https://github.com/ngeiswei/petta_lib_logger/blob/main/logger_example.metta) for usage examples.
 
+- [petta_lib_easypy](https://github.com/patham9/petta_lib_easypy): python import library which differently than `import!` that requires `py-call` after Python import, creates wrapper functions, that way the Python functions can be called directly from MeTTa as if they are MeTTa code.
+
 ## Atom Space extensions
 
 If you need atom spaces with different algorithmic properties:
