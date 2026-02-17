@@ -21,3 +21,19 @@ If you need atom spaces with different algorithmic properties:
 - **faiss_ffi:** Atom-tagged vector spaces: [FAISS spaces](https://github.com/trueagi-io/PeTTa/wiki/FAISS-spaces)
 
 - **mork_ffi:** Pathmap-based atom spaces: [MORK spaces](https://github.com/trueagi-io/PeTTa/wiki/MORK-spaces)
+
+## Core libraries
+
+- **lib_builtin_types.metta:** Type information for all core functions
+
+- **lib_datastructures.metta:** Commonly used data structures
+
+- **lib_import.metta:** Scalable import mechanisms and package management
+
+- **lib_spaces.metta:** Convenience functions for Atom Space interaction
+
+- **lib_combinatorics.metta:** Combinatorial constructs and generators
+
+- **lib_he.metta:** Compatibility layer for Hyperon-Experimental code
+
+- **additional libraries:** Special-purpose libraries for AI features and customization
