@@ -6,13 +6,13 @@
 
 - **lib_llm**: OpenAI API for programmatic GPT usage in MeTTa. Example: [llm_cities.metta](https://github.com/trueagi-io/PeTTa/blob/main/examples/llm_cities.metta)
 
+- [lib_localvlm](https://github.com/patham9/petta_lib_localvlm): library for LLM/VLM interaction with self-hosted models and embedding vector calculation, compatible with the scalable storage&retrieval via FAISS. See [localvlm_example.metta](https://github.com/patham9/petta_lib_localvlm/blob/main/localvlm_example.metta) for usage examples.
+
 ## Extensions libraries
 
 This is a growing set of libraries one can import via `git-import!`:
 
 - [lib_snapshot](https://github.com/patham9/petta_lib_snapshot): this library snapshots intermediate program states to disk for later resume with a new swipl process instance. See [snapshot-example](https://github.com/patham9/petta_lib_snapshot/blob/main/snapshot_example.metta) for usage examples.
-
-- [lib_localvlm](https://github.com/patham9/petta_lib_localvlm): library for LLM/VLM interaction with self-hosted models and embedding vector calculation, compatible with the scalable storage&retrieval via FAISS. See [localvlm_example.metta](https://github.com/patham9/petta_lib_localvlm/blob/main/localvlm_example.metta) for usage examples.
 
 - [lib_vibespace](https://github.com/patham9/petta_lib_vibespace): library allowing a LLM to see the atom space content and have MeTTa code specified as natural language prompts which are executed at program execution time. See [vibespace_example.metta](https://github.com/patham9/petta_lib_vibespace/blob/main/vibespace_example.metta) for usage examples.
 
