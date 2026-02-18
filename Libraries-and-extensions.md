@@ -4,7 +4,7 @@
 
 - **lib_nars**: Basic NAL1-6 NARS implementation.
 
-- **lib_llm**: OpenAI API for programmatic GPT usage in MeTTa. Usage: [llm_cities.metta](https://github.com/trueagi-io/PeTTa/blob/main/examples/llm_cities.metta)
+- **lib_llm**: OpenAI API for programmatic GPT usage in MeTTa. Example: [llm_cities.metta](https://github.com/trueagi-io/PeTTa/blob/main/examples/llm_cities.metta)
 
 ## Extensions libraries
 
