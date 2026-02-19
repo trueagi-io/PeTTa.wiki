@@ -5,7 +5,7 @@ translatePredicate: directly generates a Prolog goal. This can be used to achiev
 ```
 (= (injectPrologCode $code)
    (progn (translatePredicate (open_string $code $S))
-        (translatePredicate (load_files user ((Predicate (stream $S)))))))
+          (translatePredicate (load_files user ((Predicate (stream $S)))))))
 !(injectPrologCode ":- table fib/2.")
 
 (= (fib $N)
