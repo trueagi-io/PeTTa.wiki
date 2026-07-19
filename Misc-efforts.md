@@ -1,0 +1,8 @@
+To generate intermediate Prolog code:
+
+https://github.com/trueagi-io/PeTTa/pull/155
+
+Faster parsing:
+
+https://github.com/trueagi-io/PeTTa/pull/167
+
