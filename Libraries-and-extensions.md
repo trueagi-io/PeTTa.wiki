@@ -20,7 +20,7 @@ This is a growing set of libraries one can import via `git-import!`:
 
 - [petta_lib_easypy](https://github.com/patham9/petta_lib_easypy): python import library which differently than `import!` that requires `py-call` after Python import, creates wrapper functions, that way the Python functions can be called directly from MeTTa as if they were MeTTa code. See [easypy_example.metta](https://github.com/patham9/petta_lib_easypy/blob/main/easypy_example.metta) for usage.
 
-- [MeTTa-Library-Pack](https://github.com/MesTTo/MeTTa-Library-Pack): very large library from [MesTTo](https://github.com/MesTTo) including string manipulation, graph, space, network management and much more.  Not that it is only partially compatible with [PeTTa](https://github.com/trueagi-io/PeTTa) and may ideally require (TSMeTTa)[https://github.com/MesTTo/TSMeTTa].
+- [MeTTa-Library-Pack](https://github.com/MesTTo/MeTTa-Library-Pack): very large library from [MesTTo](https://github.com/MesTTo) including string manipulation, graph, space, network management and much more.  Not that it is only partially compatible with [PeTTa](https://github.com/trueagi-io/PeTTa) and may ideally require [TSMeTTa](https://github.com/MesTTo/TSMeTTa).
 
 ## Atom Space extensions
 
